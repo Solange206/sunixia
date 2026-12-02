@@ -1,7 +1,7 @@
 ---
 /*
-  Portada: la primera sección que se ve. Contiene el único <h1> de la página.
-  Su contenido sale de la sección 9 del brief (página Inicio, sección Portada).
+  Portada: primera sección de la página de inicio.
+  Contiene el único h1 y el gadget de escritura animada.
 */
 import equipo from "@pack/imagenes/equipo-sunixia.jpg";
 import Boton from "../ui/Boton.astro";
@@ -20,7 +20,17 @@ import FotoConEtiqueta from "../ui/FotoConEtiqueta.astro";
         class="mt-4 text-5xl leading-none font-bold tracking-tight uppercase md:text-7xl"
         data-revelar
       >
-        Ideas que brillan, marcas que renacen
+        <span class="sr-only"> Ideas que brillan, marcas que renacen </span>
+
+        <span aria-hidden="true">
+          <span class="frase-fija"> Ideas que brillan, </span>
+
+          <span class="contenedor-escritura">
+            <span id="texto-animado" class="texto-animado">marcas que renacen</span><span
+              class="cursor-escritura">|</span
+            >
+          </span>
+        </span>
       </h1>
 
       <p class="mt-6 max-w-xl text-lg text-texto-suave md:text-xl" data-revelar>
@@ -40,3 +50,171 @@ import FotoConEtiqueta from "../ui/FotoConEtiqueta.astro";
     />
   </Contenedor>
 </section>
+
+<style>
+  /* Primera parte del eslogan */
+
+  .frase-fija {
+    display: block;
+  }
+
+  /* Espacio reservado para el texto animado */
+
+  .contenedor-escritura {
+    display: grid;
+    min-width: 0;
+    margin-top: 12px;
+    color: #f06a17;
+
+    text-transform: lowercase;
+    font-size: 0.85em;
+    line-height: 1.1;
+
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+  /* Reservar espacio para evitar saltos de contenido */
+
+  .contenedor-escritura::before {
+    content: "experiencias que inspiran|";
+    visibility: hidden;
+    grid-area: 1 / 1;
+  }
+
+  .texto-animado {
+    display: inline;
+    text-transform: lowercase;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  .contenedor-escritura > .texto-animado {
+    grid-area: 1 / 1;
+  }
+
+  /* Cursor de escritura */
+
+  .cursor-escritura {
+    display: none;
+  }
+
+  .texto-animado::after {
+    content: "|";
+    font-weight: 400;
+    margin-left: 3px;
+    animation: parpadeo 0.8s step-end infinite;
+  }
+
+  @keyframes parpadeo {
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* Adaptación para celulares */
+
+  @media (max-width: 640px) {
+    .contenedor-escritura {
+      margin-top: 8px;
+      font-size: 0.75em;
+    }
+  }
+
+  /* Accesibilidad: movimiento reducido */
+
+  @media (prefers-reduced-motion: reduce) {
+    .texto-animado::after {
+      display: none;
+      animation: none;
+    }
+
+    .contenedor-escritura::before {
+      content: "marcas que renacen";
+    }
+  }
+</style>
+
+<script>
+  const texto = document.querySelector<HTMLElement>("#texto-animado");
+
+  // Frases que representan la identidad de Sunixia
+
+  const frases = [
+    "marcas que renacen",
+    "historias que conectan",
+    "experiencias que inspiran",
+    "identidades que perduran",
+  ];
+
+  let indiceFrase = 0;
+  let indiceLetra = frases[0].length;
+  let borrando = true;
+
+  let temporizador: number | undefined;
+
+  const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function escribir() {
+    if (!texto || !texto.isConnected) return;
+
+    if (reducirMovimiento.matches) {
+      texto.textContent = frases[0];
+      return;
+    }
+
+    const fraseActual = frases[indiceFrase];
+
+    texto.textContent = fraseActual.substring(0, indiceLetra);
+
+    if (borrando) {
+      if (indiceLetra > 0) {
+        indiceLetra--;
+
+        temporizador = window.setTimeout(escribir, 45);
+      } else {
+        borrando = false;
+
+        indiceFrase = (indiceFrase + 1) % frases.length;
+
+        temporizador = window.setTimeout(escribir, 350);
+      }
+    } else {
+      if (indiceLetra < fraseActual.length) {
+        indiceLetra++;
+
+        temporizador = window.setTimeout(escribir, 85);
+      } else {
+        borrando = true;
+
+        temporizador = window.setTimeout(escribir, 2500);
+      }
+    }
+  }
+
+  function iniciarEscritura() {
+    if (!texto) return;
+
+    window.clearTimeout(temporizador);
+
+    indiceFrase = 0;
+    indiceLetra = frases[0].length;
+    borrando = true;
+
+    texto.textContent = frases[0];
+
+    if (!reducirMovimiento.matches) {
+      temporizador = window.setTimeout(escribir, 2500);
+    }
+  }
+
+  reducirMovimiento.addEventListener("change", iniciarEscritura);
+
+  iniciarEscritura();
+</script>
