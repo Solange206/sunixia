@@ -13,32 +13,24 @@
    --------------------------------------------------------------- */
 
 @font-face {
-  font-family: "Barlow Condensed";
-  src: url("../../pack/fuentes/BarlowCondensed-SemiBold.ttf") format("truetype");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Barlow Condensed";
-  src: url("../../pack/fuentes/BarlowCondensed-Bold.ttf") format("truetype");
+  font-family: "Fraunces";
+  src: url("../../pack/fuentes/Fraunces-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Lora";
-  src: url("../../pack/fuentes/Lora-Regular.ttf") format("truetype");
+  font-family: "DM Sans";
+  src: url("../../pack/fuentes/DMSans-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Lora";
-  src: url("../../pack/fuentes/Lora-Bold.ttf") format("truetype");
+  font-family: "DM Sans";
+  src: url("../../pack/fuentes/DMSans-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -62,8 +54,8 @@
   --color-marca: #0066ff;
   --color-marca-contraste: #ffffff;
 
-  --font-titulos: "Barlow Condensed", sans-serif;
-  --font-texto: "Lora", serif;
+  --font-titulos: "Fraunces", serif;
+  --font-texto: "DM Sans", sans-serif;
 
   --radius-marca: 16px;
   --shadow-marca: 0 4px 12px rgb(0 0 0 / 0.12);

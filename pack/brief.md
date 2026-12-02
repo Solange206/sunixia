@@ -49,10 +49,10 @@ Exactamente estos 7 colores, en hex (`#1a1a1a`). No se agregan otros.
 
 Archivos (`.woff2`, `.woff`, `.ttf` u `.otf`) en `pack/fuentes/`. Solo fuentes con licencia libre.
 
-| Uso     | Nombre de la fuente | Archivo(s) en `pack/fuentes/`                                                        | Grosores  |
-| ------- | ------------------- | ------------------------------------------------------------------------------------ | --------- |
-| Títulos | Barlow Condensed    | `pack/fuentes/BarlowCondensed-SemiBold.ttf`, `pack/fuentes/BarlowCondensed-Bold.ttf` | 600 y 700 |
-| Texto   | Lora                | `pack/fuentes/Lora-Regular.ttf`, `pack/fuentes/Lora-Bold.ttf`                        | 400 y 700 |
+| Uso | Nombre de la fuente | Archivo(s) en `pack/fuentes/` | Grosores |
+| --- | --- | --- | --- |
+| Títulos | Fraunces | `pack/fuentes/Fraunces-Bold.ttf` | 700 |
+| Texto | DM Sans | `pack/fuentes/DMSans-Regular.ttf`, `pack/fuentes/DMSans-Bold.ttf` | 400 y 700 |
 
 ## 5. Forma
 
