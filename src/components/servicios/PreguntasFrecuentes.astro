@@ -1,0 +1,303 @@
+---
+/*
+  Gadget 2: preguntas frecuentes.
+  Acordeón interactivo de la página de Servicios.
+*/
+
+import Contenedor from "../ui/Contenedor.astro";
+
+const preguntas = [
+  {
+    pregunta: "¿Qué servicios ofrece Sunixia?",
+    respuesta:
+      "Ofrecemos creación de marca, campañas publicitarias, contenido para redes sociales y fotografía. También contamos con souvenirs creativos.",
+  },
+  {
+    pregunta: "¿Trabajan con pequeños emprendimientos?",
+    respuesta:
+      "Sí. Buscamos adaptar nuestras propuestas a las necesidades de cada marca, independientemente de su tamaño.",
+  },
+  {
+    pregunta: "¿Puedo contratar un solo servicio?",
+    respuesta:
+      "Sí. Puedes elegir el servicio que necesites o solicitar una propuesta que combine diferentes áreas creativas.",
+  },
+  {
+    pregunta: "¿Cuánto cuesta desarrollar un proyecto?",
+    respuesta:
+      "El presupuesto depende de las necesidades, los objetivos y el alcance de cada proyecto. Puedes solicitar una cotización personalizada.",
+  },
+  {
+    pregunta: "¿Cuánto tiempo tarda un proyecto?",
+    respuesta:
+      "Los tiempos dependen de la complejidad del proyecto. Se establecen durante la planificación inicial.",
+  },
+  {
+    pregunta: "¿Cómo puedo empezar a trabajar con Sunixia?",
+    respuesta: "Contáctanos, cuéntanos tu idea y exploremos juntos cómo convertirla en realidad.",
+  },
+];
+---
+
+<section id="preguntas-frecuentes" class="seccion-faq" aria-labelledby="titulo-faq">
+  <Contenedor>
+    <div class="encabezado-faq" data-revelar>
+      <p class="etiqueta-faq">Resolvemos tus dudas</p>
+
+      <h2 id="titulo-faq">Preguntas frecuentes</h2>
+
+      <p class="descripcion-faq">Toda gran idea comienza con una pregunta.</p>
+    </div>
+
+    <div class="lista-faq">
+      {
+        preguntas.map(({ pregunta, respuesta }) => (
+          <details class="tarjeta-faq" name="sunixia-faq">
+            <summary>
+              <span class="pregunta-faq">{pregunta}</span>
+
+              <span class="icono-faq" aria-hidden="true">
+                <span class="linea-horizontal" />
+                <span class="linea-vertical" />
+              </span>
+            </summary>
+
+            <div class="respuesta-faq">
+              <p>{respuesta}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </Contenedor>
+</section>
+
+<style>
+  /* Fondo y espacio de la sección */
+
+  .seccion-faq {
+    background: #ffe6d2;
+    padding: 80px 0;
+  }
+
+  /* Encabezado */
+
+  .encabezado-faq {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .etiqueta-faq {
+    font-family: "Fraunces", serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #0066ff;
+    margin-bottom: 12px;
+  }
+
+  .encabezado-faq h2 {
+    font-family: "Fraunces", serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #0a0a0a;
+    margin: 0;
+  }
+
+  .descripcion-faq {
+    font-family: "DM Sans", sans-serif;
+    font-size: 1.1rem;
+    color: #414141;
+    margin-top: 16px;
+  }
+
+  /* Contenedor de las preguntas */
+
+  .lista-faq {
+    max-width: 850px;
+    margin: 0 auto;
+    display: grid;
+    gap: 14px;
+  }
+
+  /* Tarjetas */
+
+  .tarjeta-faq {
+    background: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    overflow: hidden;
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .tarjeta-faq:hover {
+    border-color: #f06a17;
+  }
+
+  .tarjeta-faq[open] {
+    border-color: #f06a17;
+    box-shadow: 0 5px 20px rgba(240, 106, 23, 0.08);
+  }
+
+  /* Preguntas */
+
+  .tarjeta-faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 26px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .tarjeta-faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tarjeta-faq summary::marker {
+    content: "";
+  }
+
+  .tarjeta-faq summary:focus-visible {
+    outline: 3px solid #0066ff;
+    outline-offset: -4px;
+    border-radius: 16px;
+  }
+
+  .pregunta-faq {
+    font-family: "DM Sans", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0a0a0a;
+    transition: color 0.3s ease;
+  }
+
+  .tarjeta-faq[open] .pregunta-faq {
+    color: #f06a17;
+  }
+
+  /* Icono de más y menos */
+
+  .icono-faq {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #ffe6d2;
+    color: #f06a17;
+    transition:
+      background 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .linea-horizontal,
+  .linea-vertical {
+    position: absolute;
+    width: 14px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 0.3s ease;
+  }
+
+  .linea-vertical {
+    transform: rotate(90deg);
+  }
+
+  .tarjeta-faq[open] .icono-faq {
+    background: #f06a17;
+    color: #ffffff;
+  }
+
+  .tarjeta-faq[open] .linea-vertical {
+    transform: rotate(0deg);
+  }
+
+  /* Respuestas */
+
+  .respuesta-faq {
+    padding: 0 26px 24px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #414141;
+  }
+
+  .respuesta-faq p {
+    margin: 0;
+    padding-top: 18px;
+    border-top: 1px solid #ffe6d2;
+  }
+
+  .tarjeta-faq[open] .respuesta-faq {
+    animation: aparecer-respuesta 0.35s ease both;
+  }
+
+  @keyframes aparecer-respuesta {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Adaptación para celulares */
+
+  @media (max-width: 640px) {
+    .seccion-faq {
+      padding: 48px 0;
+    }
+
+    .encabezado-faq {
+      margin-bottom: 28px;
+    }
+
+    .tarjeta-faq summary {
+      padding: 18px;
+      gap: 12px;
+    }
+
+    .pregunta-faq {
+      font-size: 1rem;
+    }
+
+    .respuesta-faq {
+      padding: 0 18px 20px;
+      font-size: 0.95rem;
+    }
+
+    .icono-faq {
+      width: 30px;
+      height: 30px;
+    }
+  }
+
+  /* Accesibilidad */
+
+  @media (prefers-reduced-motion: reduce) {
+    .tarjeta-faq,
+    .pregunta-faq,
+    .icono-faq,
+    .linea-horizontal,
+    .linea-vertical {
+      transition: none;
+    }
+
+    .tarjeta-faq[open] .respuesta-faq {
+      animation: none;
+    }
+  }
+</style>
