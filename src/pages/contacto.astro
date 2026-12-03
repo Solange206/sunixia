@@ -1,18 +1,36 @@
 ---
 /*
-  Página Contacto (ruta "/contacto"). El encabezado y las tarjetas van lado a lado en computadora.
+  Página Contacto.
+
+  E1:
+  - Nueva distribución de dos columnas.
+  - Formulario y correo directo a la izquierda.
+  - WhatsApp y redes sociales a la derecha.
+  - Diseño adaptable a dispositivos móviles.
 */
+
 import Layout from "../layouts/Layout.astro";
 import Contenedor from "../components/ui/Contenedor.astro";
 import Encabezado from "../components/contacto/Encabezado.astro";
+import FormularioContacto from "../components/contacto/FormularioContacto.astro";
 import BotonesDeCorreoYRedes from "../components/contacto/BotonesDeCorreoYRedes.astro";
 ---
 
 <Layout title="Contacto | Sunixia">
-  <section class="py-8 md:py-12">
-    <Contenedor class="grid items-start gap-10 lg:grid-cols-2">
-      <Encabezado />
-      <BotonesDeCorreoYRedes />
+  <section class="py-10 md:py-16">
+    <Contenedor class="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+      <!-- Columna izquierda -->
+
+      <div class="min-w-0">
+        <Encabezado />
+        <FormularioContacto />
+      </div>
+
+      <!-- Columna derecha -->
+
+      <div class="min-w-0 lg:pt-4">
+        <BotonesDeCorreoYRedes />
+      </div>
     </Contenedor>
   </section>
 </Layout>
