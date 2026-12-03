@@ -1,10 +1,12 @@
 /*
-  Página de pago (simulada): muestra el pedido guardado en el carrito, valida el formulario
-  y, al confirmar, vacía el carrito y muestra el mensaje de agradecimiento.
-  No se envía ni se guarda ningún dato personal, y no se cobra nada.
+  Página de pago simulada de Sunixia.
+  Incluye confirmación personalizada, validación,
+  vaciado del carrito y melodía de celebración.
 */
 
 import { formatearPrecio, guardarCarrito, leerCarrito, totalCarrito } from "./carritoDatos";
+
+import { sonidoCompra } from "./sonidos";
 
 export function iniciarPago(): void {
   const contenido = document.querySelector<HTMLElement>("[data-pago-contenido]");
@@ -15,6 +17,7 @@ export function iniciarPago(): void {
   const formulario = document.querySelector<HTMLFormElement>("[data-pago-formulario]");
   const mensaje = document.querySelector<HTMLElement>("[data-pago-mensaje]");
   const titulo = document.querySelector<HTMLElement>("[data-pago-exito-titulo]");
+
   if (!contenido || !vacio || !exito || !lista || !total || !formulario || !mensaje || !titulo) {
     return;
   }
@@ -22,12 +25,15 @@ export function iniciarPago(): void {
   function dibujar(): void {
     const carrito = leerCarrito();
     const hayProductos = carrito.length > 0;
+
     contenido!.hidden = !hayProductos;
     vacio!.hidden = hayProductos;
 
     lista!.replaceChildren();
+
     carrito.forEach((producto) => {
       const fila = document.createElement("li");
+
       fila.className = "flex items-center justify-between gap-4 border-b border-borde py-3";
 
       const nombre = document.createElement("span");
@@ -35,6 +41,7 @@ export function iniciarPago(): void {
 
       const subtotal = document.createElement("span");
       subtotal.className = "font-bold";
+
       subtotal.textContent = formatearPrecio(producto.precio * producto.cantidad);
 
       fila.append(nombre, subtotal);
@@ -46,20 +53,68 @@ export function iniciarPago(): void {
 
   formulario.addEventListener("submit", (evento) => {
     evento.preventDefault();
-    if (leerCarrito().length === 0) return;
+
+    if (!exito.hidden || leerCarrito().length === 0) return;
+
+    if (!formulario.reportValidity()) return;
 
     const datos = new FormData(formulario);
-    const nombre = String(datos.get("nombre") ?? "").trim();
-    mensaje.textContent = `Pedido simulado para ${nombre}. Sunixia es una marca ficticia: no se cobró nada ni se envió ningún producto.`;
 
-    guardarCarrito([]); // vacía el carrito
+    const nombre = String(datos.get("nombre") ?? "").trim();
+    const direccion = String(datos.get("direccion") ?? "").trim();
+
+    if (!nombre || !direccion) {
+      const campo = formulario.querySelector<HTMLInputElement>(
+        !nombre ? '[name="nombre"]' : '[name="direccion"]',
+      );
+
+      campo?.setCustomValidity("Por favor, completa este campo.");
+      campo?.reportValidity();
+
+      campo?.addEventListener(
+        "input",
+        () => {
+          campo.setCustomValidity("");
+        },
+        { once: true },
+      );
+
+      return;
+    }
+
+    const primerNombre = nombre.split(/\s+/)[0];
+
+    // Confirmación personalizada.
+
+    titulo.textContent = `¡Gracias por tu pedido, ${primerNombre}!`;
+
+    mensaje.textContent =
+      "Tus souvenirs ya están renaciendo en nuestro taller creativo y muy pronto van a brillar contigo.";
+
+    // Mostrar únicamente la confirmación.
+
     contenido.hidden = true;
+    vacio.hidden = true;
     exito.hidden = false;
+
+    // Vaciar el carrito.
+
+    guardarCarrito([]);
+
+    // Limpiar los datos del formulario.
+
+    formulario.reset();
+
+    // Melodía de celebración.
+
+    void sonidoCompra();
+
     titulo.focus();
   });
 
   window.addEventListener("carrito:cambio", () => {
     if (exito.hidden) dibujar();
   });
+
   dibujar();
 }

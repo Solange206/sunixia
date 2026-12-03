@@ -7,6 +7,8 @@
 */
 
 import { animate } from "motion";
+import { sonidoCarrito } from "./sonidos";
+
 import {
   cantidadCarrito,
   formatearPrecio,
@@ -70,9 +72,14 @@ export function iniciarCarrito(): void {
   function agregar(producto: Omit<ProductoCarrito, "cantidad">): void {
     const carrito = leerCarrito();
     const existente = carrito.find((p) => p.id === producto.id);
+
     if (existente) existente.cantidad += 1;
     else carrito.push({ ...producto, cantidad: 1 });
+
     guardarCarrito(carrito);
+
+    // Confirmación sonora al agregar un souvenir.
+    void sonidoCarrito();
   }
 
   document.addEventListener("click", (evento) => {
@@ -105,11 +112,24 @@ export function iniciarCarrito(): void {
     const producto = carrito.find((p) => p.id === fila.dataset.id);
     if (!producto) return;
 
-    if (boton.dataset.accion === "mas") producto.cantidad += 1;
-    if (boton.dataset.accion === "menos") producto.cantidad -= 1;
-    if (boton.dataset.accion === "quitar") producto.cantidad = 0;
+    if (boton.dataset.accion === "mas") {
+      producto.cantidad += 1;
+    }
+
+    if (boton.dataset.accion === "menos") {
+      producto.cantidad -= 1;
+    }
+
+    if (boton.dataset.accion === "quitar") {
+      producto.cantidad = 0;
+    }
 
     guardarCarrito(carrito.filter((p) => p.cantidad > 0));
+
+    // Sonido únicamente al aumentar la cantidad.
+    if (boton.dataset.accion === "mas") {
+      void sonidoCarrito();
+    }
   });
 
   window.addEventListener("carrito:cambio", dibujar);

@@ -76,8 +76,67 @@ const imagenOG = new URL("/og.jpg", Astro.site).href;
       import { iniciarAnimaciones } from "../scripts/animaciones";
       import { iniciarCarrito } from "../scripts/carrito";
 
+      import { sonidoActivo, sonidoNavegacion } from "../scripts/sonidos";
+
       iniciarAnimaciones();
       iniciarCarrito();
+
+      // Identidad sonora al navegar entre páginas.
+
+      let navegando = false;
+
+      document.addEventListener("click", (evento) => {
+        if (
+          !sonidoActivo() ||
+          evento.defaultPrevented ||
+          evento.button !== 0 ||
+          evento.ctrlKey ||
+          evento.metaKey ||
+          evento.shiftKey ||
+          evento.altKey
+        ) {
+          return;
+        }
+
+        if (!(evento.target instanceof Element)) return;
+
+        const enlace = evento.target.closest<HTMLAnchorElement>("a[href]");
+
+        if (!enlace) return;
+
+        if (enlace.hasAttribute("download") || (enlace.target && enlace.target !== "_self")) {
+          return;
+        }
+
+        const href = enlace.getAttribute("href");
+
+        if (!href || href.startsWith("#")) return;
+
+        const destino = new URL(enlace.href, window.location.href);
+
+        // Solo enlaces internos del sitio.
+
+        if (
+          destino.origin !== window.location.origin ||
+          destino.pathname === window.location.pathname
+        ) {
+          return;
+        }
+
+        evento.preventDefault();
+
+        if (navegando) return;
+
+        navegando = true;
+
+        void sonidoNavegacion();
+
+        // Permite escuchar las dos notas antes de navegar.
+
+        window.setTimeout(() => {
+          window.location.assign(destino.href);
+        }, 130);
+      });
     </script>
   </body>
 </html>

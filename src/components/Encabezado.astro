@@ -1,10 +1,9 @@
 ---
 /*
-  Encabezado del sitio: logo, menú y botón del carrito.
-  Los enlaces y el tipo de menú salen de src/datos/sitio.ts (`menu` y `encabezado`).
-  El menú desplegable usa <details>: funciona con teclado y sin JavaScript.
-  El enlace de la página actual se marca con aria-current (subrayado naranja).
+  Encabezado de Sunixia.
+  Logo, navegación, carrito y control de sonido.
 */
+
 import { Image } from "astro:assets";
 import logo from "@pack/logos/logo-sunixia.svg";
 import Contenedor from "./ui/Contenedor.astro";
@@ -18,12 +17,16 @@ const enlace =
 ---
 
 <header class:list={["z-40 border-b-2 border-borde bg-fondo", encabezado.fijo && "sticky top-0"]}>
-  <Contenedor class="relative flex items-center justify-between gap-4 py-3">
+  <Contenedor class="relative flex items-center justify-between gap-2 py-3 sm:gap-4">
+    <!-- Logo -->
+
     <a href="/" class="shrink-0">
       <Image src={logo} alt={sitio.nombre} class="h-10 w-auto" />
     </a>
 
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-2 sm:gap-4">
+      <!-- Navegación de escritorio -->
+
       {
         tipo !== "desplegable-siempre" && (
           <nav aria-label="Principal" class={tipo === "desplegable" ? "hidden lg:block" : "block"}>
@@ -44,25 +47,81 @@ const enlace =
         )
       }
 
+      <!-- Carrito -->
+
       <button
         type="button"
         data-abrir-carrito
         aria-haspopup="dialog"
-        class="inline-flex items-center gap-2 rounded-marca bg-fondo px-3 py-2 font-titulos text-lg font-bold borde-marca sm:px-4"
+        class="inline-flex items-center gap-2 rounded-marca bg-fondo px-2 py-2 font-titulos text-base font-bold borde-marca sm:px-4 sm:text-lg"
       >
         Carrito
+
         <span data-carrito-cantidad class="rounded-full bg-marca px-2 text-sm text-marca-contraste">
           0
         </span>
-        <span class="sr-only">productos en el carrito</span>
+
+        <span class="sr-only"> productos en el carrito </span>
       </button>
+
+      <!-- Control de sonido -->
+
+      <button
+        id="control-sonido"
+        type="button"
+        aria-label="Sonido"
+        aria-pressed="false"
+        title="Activar sonido"
+        class="inline-flex shrink-0 items-center justify-center rounded-marca bg-fondo p-2 text-texto transition borde-marca hover:bg-superficie motion-reduce:transition-none"
+      >
+        <!-- Icono de sonido activado -->
+
+        <svg
+          id="icono-sonido-activo"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="hidden h-6 w-6"
+          aria-hidden="true"
+        >
+          <path d="M11 5 6 9H3v6h3l5 4V5z"></path>
+          <path d="M15 9a4 4 0 0 1 0 6"></path>
+          <path d="M18 6a8 8 0 0 1 0 12"></path>
+        </svg>
+
+        <!-- Icono de sonido desactivado -->
+
+        <svg
+          id="icono-sonido-inactivo"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-6 w-6"
+          aria-hidden="true"
+        >
+          <path d="M11 5 6 9H3v6h3l5 4V5z"></path>
+          <path d="m16 9 5 6"></path>
+          <path d="m21 9-5 6"></path>
+        </svg>
+      </button>
+
+      <!-- Menú desplegable -->
 
       {
         tipo !== "barra" && (
           <details class:list={["group", tipo === "desplegable" && "lg:hidden"]}>
-            <summary class="flex cursor-pointer list-none items-center rounded-marca bg-marca px-5 py-2 font-bold text-marca-contraste shadow-marca [&::-webkit-details-marker]:hidden">
+            <summary class="flex cursor-pointer list-none items-center rounded-marca bg-marca px-3 py-2 font-bold text-marca-contraste shadow-marca sm:px-5 [&::-webkit-details-marker]:hidden">
               Menú
             </summary>
+
             <nav
               aria-label="Principal"
               class="absolute inset-x-0 top-full border-y border-borde bg-fondo shadow-marca"
@@ -87,3 +146,37 @@ const enlace =
     </div>
   </Contenedor>
 </header>
+
+<script>
+  import { sonidoActivo, cambiarSonido, sonidoActivacion } from "../scripts/sonidos";
+
+  const boton = document.querySelector<HTMLButtonElement>("#control-sonido");
+
+  const iconoActivo = document.querySelector("#icono-sonido-activo");
+
+  const iconoInactivo = document.querySelector("#icono-sonido-inactivo");
+
+  function actualizarIcono() {
+    const activo = sonidoActivo();
+
+    iconoActivo?.classList.toggle("hidden", !activo);
+    iconoInactivo?.classList.toggle("hidden", activo);
+
+    boton?.setAttribute("aria-pressed", String(activo));
+
+    boton?.setAttribute("title", activo ? "Desactivar sonido" : "Activar sonido");
+  }
+
+  actualizarIcono();
+
+  boton?.addEventListener("click", () => {
+    const nuevoEstado = !sonidoActivo();
+
+    cambiarSonido(nuevoEstado);
+    actualizarIcono();
+
+    if (nuevoEstado) {
+      void sonidoActivacion();
+    }
+  });
+</script>
