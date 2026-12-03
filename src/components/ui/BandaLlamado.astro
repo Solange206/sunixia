@@ -1,15 +1,17 @@
 ---
 /*
-  Banda naranja de ancho completo con un título, un texto opcional y un botón oscuro.
-  La usan las secciones "Llamado a contactar" de Inicio, Nosotros y Servicios:
-  cada una pone sus propios textos (salen del brief) y comparte el mismo diseño.
+  Banda naranja de ancho completo con un título,
+  un texto opcional y un botón oscuro.
 
-  Uso:
-    <BandaLlamado id="llamado-a-contactar" titulo="Creemos algo juntos" texto="Cuéntanos tu proyecto."
-      boton="Cotiza tu idea" href="/contacto" />
+  La utilizan Inicio, Nosotros y Servicios.
+
+  E1: conexión directa con WhatsApp para los
+  botones de cotización.
 */
+
 import Boton from "./Boton.astro";
 import Contenedor from "./Contenedor.astro";
+import { ENLACE_WHATSAPP } from "../../scripts/contacto";
 
 interface Props {
   id: string;
@@ -20,6 +22,13 @@ interface Props {
 }
 
 const { id, titulo, texto, boton, href } = Astro.props;
+
+// Los llamados a contacto abren WhatsApp.
+// Otros enlaces conservan su destino original.
+
+const esWhatsApp = href === "/contacto";
+
+const destino = esWhatsApp ? ENLACE_WHATSAPP : href;
 ---
 
 <section id={id} class="bg-borde py-12 text-center text-texto md:py-16">
@@ -27,6 +36,7 @@ const { id, titulo, texto, boton, href } = Astro.props;
     <h2 class="text-3xl font-bold tracking-tight uppercase md:text-5xl" data-revelar>
       {titulo}
     </h2>
+
     {
       texto && (
         <p class="mt-4 text-lg" data-revelar>
@@ -34,8 +44,17 @@ const { id, titulo, texto, boton, href } = Astro.props;
         </p>
       )
     }
+
     <div class="mt-8" data-revelar>
-      <Boton href={href} variante="oscuro" flecha>{boton}</Boton>
+      <Boton
+        href={destino}
+        variante="oscuro"
+        flecha
+        target={esWhatsApp ? "_blank" : undefined}
+        rel={esWhatsApp ? "noopener noreferrer" : undefined}
+      >
+        {boton}
+      </Boton>
     </div>
   </Contenedor>
 </section>

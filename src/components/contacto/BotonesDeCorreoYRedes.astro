@@ -1,15 +1,18 @@
 ---
 /*
-  Botones de correo y redes: tres tarjetas (Correo, Instagram, TikTok).
-  Los datos salen de la sección 9 del brief (página Contacto, sección Botones de correo y redes);
-  el correo y los enlaces de redes vienen de src/datos/sitio.ts.
-  Marca ficticia: los botones "Seguir" apuntan a "#" (sin enlace real).
-  En celular, el botón de Correo va debajo del dato; en Instagram y TikTok queda a la derecha.
+  Tarjetas de contacto y redes sociales de Sunixia.
+
+  E1:
+  - Correo con asunto predeterminado.
+  - WhatsApp con mensaje de cotización.
+  - Instagram, TikTok y Facebook con enlaces reales.
+  - Identidad visual de Sunixia.
 */
+
 import Boton from "../ui/Boton.astro";
 import { redes, sitio } from "../../datos/sitio";
 
-const enlaceDe = (nombre: string) => redes.find((red) => red.nombre === nombre)?.href ?? "#";
+import { ENLACE_WHATSAPP, ENLACE_CORREO, NUMERO_WHATSAPP } from "../../scripts/contacto";
 
 const tarjetas = [
   {
@@ -17,25 +20,29 @@ const tarjetas = [
     titulo: "Correo",
     dato: sitio.correo,
     boton: "Escribir",
-    href: `mailto:${sitio.correo}`,
+    href: ENLACE_CORREO,
     botonAbajo: true,
+    externo: false,
   },
   {
-    id: "instagram",
-    titulo: "Instagram",
-    dato: "@sunixia",
-    boton: "Seguir",
-    href: enlaceDe("Instagram"),
+    id: "whatsapp",
+    titulo: "WhatsApp",
+    dato: `+${NUMERO_WHATSAPP}`,
+    boton: "Escribir",
+    href: ENLACE_WHATSAPP,
     botonAbajo: false,
+    externo: true,
   },
-  {
-    id: "tiktok",
-    titulo: "TikTok",
-    dato: "@sunixia",
+
+  ...redes.map((red) => ({
+    id: red.nombre.toLowerCase(),
+    titulo: red.nombre,
+    dato: red.nombre === "Facebook" ? "Sunixia" : "@sunixia",
     boton: "Seguir",
-    href: enlaceDe("TikTok"),
+    href: red.href,
     botonAbajo: false,
-  },
+    externo: true,
+  })),
 ];
 ---
 
@@ -51,9 +58,17 @@ const tarjetas = [
       >
         <div class="min-w-0">
           <h2 class="text-2xl font-bold uppercase">{tarjeta.titulo}</h2>
+
           <p class="mt-1 break-words text-texto-suave">{tarjeta.dato}</p>
         </div>
-        <Boton href={tarjeta.href}>{tarjeta.boton}</Boton>
+
+        <Boton
+          href={tarjeta.href}
+          target={tarjeta.externo ? "_blank" : undefined}
+          rel={tarjeta.externo ? "noopener noreferrer" : undefined}
+        >
+          {tarjeta.boton}
+        </Boton>
       </li>
     ))
   }

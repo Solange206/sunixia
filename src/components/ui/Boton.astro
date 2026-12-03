@@ -1,16 +1,15 @@
 ---
 /*
-  Botón reutilizable. Su estilo sale de los tokens (marca, radio, sombra), sin borde, como en el boceto.
-  - Con `href` se dibuja como enlace <a> (para navegar).
-  - Sin `href` se dibuja como <button> (para acciones, por ejemplo un formulario).
-  - `flecha` agrega una flecha → que se desplaza a la derecha y un aro naranja claro
-    al pasar el mouse (referencia 2a del brief).
+  Botón reutilizable de Sunixia.
 
-  Uso:
-    <Boton href="/contacto">Escríbenos</Boton>
-    <Boton variante="oscuro" href="/contacto">Cotiza tu idea</Boton>
-    <Boton variante="claro" href="/contacto" flecha>Comprar</Boton>
-    <Boton href="/contacto" flecha>Cotiza tu idea</Boton>
+  - Con href funciona como enlace.
+  - Sin href funciona como botón de acción.
+  - flecha agrega una animación al pasar el mouse.
+  - Admite atributos data-* para el carrito.
+
+  E1:
+  - Compatibilidad con target y rel.
+  - Apertura de enlaces externos en nuevas pestañas.
 */
 
 interface Props {
@@ -18,9 +17,11 @@ interface Props {
   variante?: "primario" | "secundario" | "oscuro" | "claro";
   type?: "button" | "submit";
   flecha?: boolean;
-  clase?: string; // clases extra (por ejemplo, el color del contorno de foco)
+  clase?: string;
+  target?: string;
+  rel?: string;
   "aria-label"?: string;
-  [atributo: `data-${string}`]: string | undefined; // atributos data-* (los usa el carrito)
+  [atributo: `data-${string}`]: string | undefined;
 }
 
 const {
@@ -29,6 +30,8 @@ const {
   type = "button",
   flecha = false,
   clase,
+  target,
+  rel,
   ...atributos
 } = Astro.props;
 
@@ -47,7 +50,13 @@ const aro = flecha ? "hover:ring-4 hover:ring-borde/30" : "";
 
 {
   href ? (
-    <a href={href} {...atributos} class:list={[base, variantes[variante], aro, clase]}>
+    <a
+      href={href}
+      target={target}
+      rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}
+      {...atributos}
+      class:list={[base, variantes[variante], aro, clase]}
+    >
       <slot />
       {flecha && (
         <span

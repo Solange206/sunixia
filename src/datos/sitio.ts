@@ -1,7 +1,7 @@
 /*
   Datos generales del sitio, en un solo lugar.
-  Salen del brief (pack/brief.md): secciones 1, 6, 7, 8 y 10.
-  Encabezado, pie de página y <head> leen de aquí: si cambias algo, cambia en todo el sitio.
+  Salen del brief (pack/brief.md).
+  Encabezado, pie de página y head leen de aquí.
 */
 
 export const sitio = {
@@ -14,18 +14,16 @@ export const sitio = {
 };
 
 /*
-  Tipo de menú (sección 7 del brief):
-  - "barra": enlaces siempre visibles (en celular bajan a otra línea si no caben).
-  - "desplegable": botón "Menú" en celular y tablet; barra desde computadora.
-  - "desplegable-siempre": botón "Menú" en todas las pantallas.
-  fijo: true = el encabezado queda pegado arriba al bajar.
+  Configuración del encabezado y menú.
 */
+
 export const encabezado = {
   menu: "desplegable" as "barra" | "desplegable" | "desplegable-siempre",
   fijo: true,
 };
 
-/* Menú principal: un enlace por página del mapa del sitio (sección 8 del brief). */
+/* Menú principal */
+
 export const menu: { texto: string; href: string }[] = [
   { texto: "Inicio", href: "/" },
   { texto: "Nosotros", href: "/nosotros" },
@@ -34,9 +32,25 @@ export const menu: { texto: string; href: string }[] = [
   { texto: "Contacto", href: "/contacto" },
 ];
 
-/* Redes sociales (sección 10 del brief). Marca ficticia: sin enlace real (#). */
+/*
+  E1: enlaces funcionales de redes sociales.
+
+  Sunixia es una marca ficticia de carácter académico.
+  Se utilizan perfiles personales como destinos
+  demostrativos, conservando la identidad de la marca.
+*/
+
 export const redes: { nombre: string; href: string }[] = [
-  { nombre: "Instagram", href: "#" },
-  { nombre: "TikTok", href: "#" },
-  { nombre: "Facebook", href: "#" },
+  {
+    nombre: "Instagram",
+    href: "https://www.instagram.com/sol_melu_cm/",
+  },
+  {
+    nombre: "TikTok",
+    href: "https://www.tiktok.com/@sol_cm3",
+  },
+  {
+    nombre: "Facebook",
+    href: "https://www.facebook.com/solange.collaguazomorales",
+  },
 ];
