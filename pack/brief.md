@@ -1,384 +1,706 @@
 # Brief de la marca
 
-> **Estudiante:** este archivo lo genera la IA (fase 2) a partir de tu plan aprobado. Revísalo antes de usar Cline: todo lo que dice aquí es lo que se va a construir.
-> Si algo dice `POR DEFINIR`, decídelo tú y pídele a la IA que lo actualice.
->
-> **Agente:** este brief es la única fuente de decisiones de diseño y contenido.
-> Si un campo que necesitas dice `POR DEFINIR` o está vacío, **detente y pregunta**: no inventes, no busques en otros archivos, no supongas.
-> Copia los textos tal cual están escritos (no los reescribas ni "mejores").
+> Versión 3 — Actualización E1.
+> Este documento reúne las decisiones de diseño, contenido
+> y funcionalidades de la versión actual de Sunixia.
+> Se conserva la identidad original de la marca y se incorporan
+> las mejoras realizadas durante el desarrollo.
 
 ## 1. Marca
 
-| Campo                                         | Decisión                                                                                                                                                                                                                                                      |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nombre de la marca                            | Sunixia                                                                                                                                                                                                                                                       |
-| Tipo                                          | Ficticia                                                                                                                                                                                                                                                      |
-| Qué hace, en una frase                        | Sunixia es una agencia creativa con un equipo de especialistas que ayuda a emprendimientos a crear su marca propia, desarrolla campañas de marketing, contenido para redes sociales y fotografía, y diseña souvenirs para premios de concursos y para vender. |
-| Para quién es (público)                       | Emprendedores, marcas y organizadores de concursos o eventos que necesitan comunicar mejor su idea, y personas que quieren comprar souvenirs con diseño propio.                                                                                               |
-| Personalidad (3 adjetivos)                    | Luminosa, auténtica y en constante evolución.                                                                                                                                                                                                                 |
-| Eslogan                                       | Ideas que brillan, marcas que renacen.                                                                                                                                                                                                                        |
-| Descripción para Google (máx. 155 caracteres) | Agencia creativa: ayudamos a emprender con marca propia, creamos campañas, contenido y fotografía, y diseñamos souvenirs.                                                                                                                                     |
+| Campo | Decisión |
+| --- | --- |
+| Nombre | Sunixia |
+| Tipo | Ficticia |
+| Qué hace | Agencia creativa especializada en creación de marca, campañas de marketing, contenido para redes sociales, fotografía y diseño de souvenirs. |
+| Público objetivo | Emprendedores, marcas, organizadores de concursos y eventos, y personas interesadas en souvenirs con diseño propio. |
+| Personalidad | Luminosa, auténtica y en constante evolución. |
+| Eslogan | Ideas que brillan, marcas que renacen. |
+| Descripción para Google | Agencia creativa: ayudamos a emprender con marca propia, creamos campañas, contenido y fotografía, y diseñamos souvenirs. |
 
-## 2. Referencias
+## 2. Referencias visuales
 
-Qué tomar de cada sitio de referencia (las capturas están en el plan, `pack/Plan del sitio · Sunixia02smcm.pdf`).
+| Referencia | Sitio | Aplicación |
+| --- | --- | --- |
+| 1a | https://proudandpunch.com.au/ | Tarjetas de productos con fondos de colores intensos. |
+| 1b | https://proudandpunch.com.au/ | Movimiento de imágenes y productos. |
+| 2a | https://duck.design/ | Animación de botones, aro al pasar el cursor y desplazamiento de flechas. |
+| 2b | https://duck.design/ | Animación de tarjetas e iconos de los valores de la marca. |
 
-| Ref | Sitio                                       | Detalle que tomamos                                                                                                                                                                                                                 | Dónde se aplica                                                                                           |
-| --- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| 1a  | Proud Punch (https://proudandpunch.com.au/) | Cada producto va sobre un fondo de un solo color intenso con título grande y, al lado, su ilustración o imagen.                                                                                                                     | Página Souvenirs, sección Catálogo: cada souvenir con su tarjeta de un color distinto con su ilustración. |
-| 1b  | Proud Punch (https://proudandpunch.com.au/) | El producto aparece delante de un título grande sobre fondo de color y cambia de posición; en Sunixia se moverá un poco al pasar el mouse.                                                                                          | Tarjetas de souvenirs (Souvenirs) e imágenes de Inicio.                                                   |
-| 2a  | Duck.Design (https://duck.design/)          | Al pasar el mouse aparece un aro alrededor del botón; en Sunixia el aro será naranja claro y la flecha del botón se desplazará a la derecha.                                                                                        | Botones “Cotiza tu idea” del final de las páginas (llevan a `/contacto`) y botones “Comprar” de Souvenirs.                   |
-| 2b  | Duck.Design (https://duck.design/)          | Íconos simples dentro de círculos naranjas que aparecen con una animación sencilla al hacer scroll: cada tarjeta aparece subiendo y con fade; el ícono de Renacimiento gira, el de Luz interior pulsa y el de Evolución se inclina. | Página Nosotros, en los tres valores.                                                                     |
+Se incorporan adicionalmente interacciones de escritura
+animada, contadores, preguntas frecuentes y galería
+arrastrable, adaptadas a la identidad de Sunixia.
 
 ## 3. Paleta de color
 
-Exactamente estos 7 colores, en hex (`#1a1a1a`). No se agregan otros.
-`npm run verificar` exige contraste 4.5:1 o más en: `texto` sobre `fondo` y `superficie`, `texto-suave` sobre `fondo`, `marca-contraste` sobre `marca`.
+Se conserva la paleta original de la marca.
 
-| Token             | Hex     | Para qué se usa               |
-| ----------------- | ------- | ----------------------------- |
-| `fondo`           | #FFFFFF | Fondo de toda la página       |
-| `superficie`      | #FFE6D2 | Tarjetas y bloques destacados |
-| `texto`           | #0A0A0A | Texto principal               |
-| `texto-suave`     | #4A4F5C | Texto secundario              |
-| `borde`           | #F06A17 | Líneas y bordes               |
-| `marca`           | #0066FF | Botones y resaltados          |
-| `marca-contraste` | #FFFFFF | Texto encima del azul         |
+| Token | Hex | Uso |
+| --- | --- | --- |
+| fondo | #FFFFFF | Fondo principal |
+| superficie | #FFE6D2 | Tarjetas y bloques destacados |
+| texto | #0A0A0A | Texto principal |
+| texto-suave | #4A4F5C | Texto secundario |
+| borde | #F06A17 | Bordes, iconos y elementos destacados |
+| marca | #0066FF | Botones y resaltados |
+| marca-contraste | #FFFFFF | Texto sobre fondo azul |
+
+Se mantienen los criterios de contraste establecidos
+en la verificación del proyecto.
 
 ## 4. Tipografías
 
-Archivos (`.woff2`, `.woff`, `.ttf` u `.otf`) en `pack/fuentes/`. Solo fuentes con licencia libre.
-
-| Uso | Nombre de la fuente | Archivo(s) en `pack/fuentes/` | Grosores |
+| Uso | Fuente | Archivo | Grosor |
 | --- | --- | --- | --- |
-| Títulos | Fraunces | `pack/fuentes/Fraunces-Bold.ttf` | 700 |
-| Texto | DM Sans | `pack/fuentes/DMSans-Regular.ttf`, `pack/fuentes/DMSans-Bold.ttf` | 400 y 700 |
+| Títulos | Fraunces | pack/fuentes/Fraunces-Bold.ttf | 700 |
+| Texto | DM Sans | pack/fuentes/DMSans-Regular.ttf | 400 |
+| Texto destacado | DM Sans | pack/fuentes/DMSans-Bold.ttf | 700 |
+
+Las nuevas tipografías buscan transmitir una personalidad
+creativa y auténtica, manteniendo una lectura clara.
+
+Las fuentes se almacenan localmente en el proyecto.
 
 ## 5. Forma
 
-| Decisión                   | Opciones                                                                          | Decisión                       |
-| -------------------------- | --------------------------------------------------------------------------------- | ------------------------------ |
-| Esquinas (`radio`)         | `0px` recto · `4px` · `8px` · `16px` · `9999px` píldora                           | `16px`                         |
-| Grosor de borde            | `0px` sin borde · `1px` · `2px` · `3px`                                           | `2px`                          |
-| Sombra                     | `none` · suave `0 4px 12px rgb(0 0 0 / 0.12)` · dura `4px 4px 0 0 <hex de borde>` | `0 4px 12px rgb(0 0 0 / 0.12)` |
-| Ancho máximo del contenido | `max-w-3xl` estrecho · `max-w-5xl` medio · `max-w-7xl` ancho                      | `max-w-5xl`                    |
+| Elemento | Decisión |
+| --- | --- |
+| Esquinas | 16px |
+| Grosor de borde | 2px |
+| Sombra | 0 4px 12px rgb(0 0 0 / 0.12) |
+| Ancho máximo | max-w-5xl |
 
-## 6. Animación
+Se conservan las tarjetas redondeadas, los bordes naranjas
+y las sombras suaves de la propuesta original.
 
-| Decisión   | Opciones                        | Decisión  |
-| ---------- | ------------------------------- | --------- |
-| Intensidad | `ninguna` · `sutil` · `marcada` | `marcada` |
+## 6. Animación e interactividad
 
-## 7. Logo y menú
+Intensidad de animación: marcada.
 
-| Decisión                                            | Opciones                                                                                                                                                           | Decisión                                                                                                                  |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| Logo (archivo en `pack/logos/` + texto alternativo) | o "sin logo, solo nombre"                                                                                                                                          | `pack/logos/logo-sunixia.svg` (versión blanca opcional: `pack/logos/logo-sunixia-blanco.svg`); texto alternativo: Sunixia |
-| Tipo de menú                                        | `barra` (enlaces siempre visibles) · `desplegable` (botón "Menú" en celular y tablet, barra en computadora) · `desplegable-siempre` (botón en todas las pantallas) | `desplegable`                                         |
-| Encabezado fijo arriba al bajar                     | `sí` · `no`                                                                                                                                                        | `sí`                                                                                                                      |
+### Truco principal
+
+Ubicación: página Souvenirs.
+
+El título SOUVENIRS aparece en gran tamaño sobre un fondo
+color durazno, acompañado de una imagen de los productos.
+
+Al desplazarse por la página:
+
+- El título disminuye progresivamente de tamaño.
+- El título desaparece de manera gradual.
+- La imagen asciende y aumenta de tamaño.
+- Al finalizar la animación, continúa la navegación normal.
+
+El efecto se adapta a diferentes tamaños de pantalla.
+
+### Gadget 1: Escritura animada
+
+Ubicación: Inicio.
+
+La frase "Ideas que brillan," permanece fija, mientras
+la segunda parte cambia mediante una animación de escritura.
+
+Frases utilizadas:
+
+- marcas que renacen
+- historias que conectan
+- experiencias que inspiran
+- identidades que perduran
+
+### Gadget 2: Preguntas frecuentes
+
+Ubicación: Servicios.
+
+Acordeón interactivo con seis preguntas relacionadas con:
+
+- Servicios disponibles.
+- Atención a pequeños emprendimientos.
+- Contratación de servicios individuales.
+- Precios de los proyectos.
+- Tiempo de desarrollo.
+- Inicio de un proyecto.
+
+Solo se mantiene una pregunta abierta a la vez.
+
+### Gadget 3: Contadores animados
+
+Ubicación: Nosotros.
+
+Los contadores se activan cuando aparecen en pantalla.
+
+- 4 áreas creativas.
+- 3 valores esenciales.
+- 100% actitud creativa.
+
+El último porcentaje representa una expresión de la
+personalidad de la marca, no una estadística comercial.
+
+### Gadget 4: Galería arrastrable
+
+Ubicación: catálogo de Souvenirs.
+
+Permite explorar los productos mediante:
+
+- Arrastre con el mouse.
+- Desplazamiento táctil.
+- Flechas de navegación.
+- Navegación mediante teclado.
+- Indicador de progreso.
+
+Se conservan los botones de compra y la funcionalidad
+del carrito.
+
+Las animaciones contemplan las preferencias de
+movimiento reducido del usuario.
+
+## 7. Logo y encabezado
+
+| Elemento | Decisión |
+| --- | --- |
+| Logo | pack/logos/logo-sunixia.svg |
+| Logo blanco | pack/logos/logo-sunixia-blanco.svg |
+| Texto alternativo | Sunixia |
+| Tipo de menú | Desplegable en pantallas pequeñas y barra en computadora |
+| Encabezado fijo | Sí |
+| Carrito | Botón con contador de productos |
+| Sonido | Icono para activar o desactivar los efectos sonoros |
+
+El encabezado aparece en las páginas principales,
+excepto en la página de error 404.
 
 ## 8. Mapa del sitio
 
-Una fila por página. La primera es Inicio.
+| Página | Ruta | Archivo | Menú |
+| --- | --- | --- | --- |
+| Inicio | / | src/pages/index.astro | Sí |
+| Nosotros | /nosotros | src/pages/nosotros.astro | Sí |
+| Servicios | /servicios | src/pages/servicios.astro | Sí |
+| Souvenirs | /souvenirs | src/pages/souvenirs.astro | Sí |
+| Contacto | /contacto | src/pages/contacto.astro | Sí |
+| Pago | /pago | src/pages/pago.astro | No |
+| Error 404 | /404 | src/pages/404.astro | No |
 
-| Página    | Ruta         | Archivo                     | Texto en el menú | Título de la pestaña                             |
-| --------- | ------------ | --------------------------- | ---------------- | ------------------------------------------------ |
-| Inicio    | `/`          | `src/pages/index.astro`     | Inicio           | Sunixia \| Ideas que brillan, marcas que renacen |
-| Nosotros  | `/nosotros`  | `src/pages/nosotros.astro`  | Nosotros         | Nosotros \| Sunixia                              |
-| Servicios | `/servicios` | `src/pages/servicios.astro` | Servicios        | Servicios \| Sunixia                             |
-| Souvenirs | `/souvenirs` | `src/pages/souvenirs.astro` | Souvenirs        | Souvenirs \| Sunixia                             |
-| Contacto  | `/contacto`  | `src/pages/contacto.astro`  | Contacto         | Contacto \| Sunixia                              |
-| Pago      | `/pago`      | `src/pages/pago.astro`      | (no va en el menú) | Pago \| Sunixia |
+La página 404 funciona como respaldo para direcciones
+inexistentes. No se incorpora al menú de navegación.
 
 ## 9. Contenido por página
 
-Una sub-sección por página del mapa, y dentro sus secciones en orden de arriba hacia abajo.
-La **disposición** describe el boceto en palabras (el agente no ve imágenes).
-La primera sección de Inicio lleva el título principal (`<h1>`); en las demás páginas, la primera sección también lleva el `<h1>` de esa página.
+### Página: Inicio
 
-### Página: Inicio (`/`)
+#### Portada
 
-#### Sección: Portada
+- Etiqueta: Agencia creativa.
+- Título fijo: Ideas que brillan,
+- Segunda parte: escritura animada.
+- Texto: Un equipo de especialistas que crea tu marca,
+  tus campañas, tu contenido y tus souvenirs.
+- Imagen: pack/imagenes/equipo-sunixia.jpg
+- Etiqueta de imagen: Equipo creativo de Sunixia.
+- Botón: Ver servicios.
+- Destino: /servicios
 
-- **id:** portada
-- **Título:** Ideas que brillan, marcas que renacen
-- **Texto:** Un equipo de especialistas que crea tu marca, tus campañas, tu contenido y tus souvenirs.
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"):
-  - Etiqueta: Agencia creativa
-  - Etiqueta sobre la imagen: Equipo creativo de Sunixia
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): `pack/imagenes/equipo-sunixia.jpg` — El equipo creativo trabajando en una mesa con laptops y bocetos
-- **Botones** (texto → destino, o "ninguno"): Ver servicios → Servicios (`/servicios`)
-- **Disposición** (celular / computadora): celular: etiqueta, título, texto y botón apilados, y la imagen debajo; computadora: dos columnas, texto a la izquierda (etiqueta, título, texto, botón) e imagen a la derecha. La imagen tiene esquinas redondeadas y la etiqueta blanca pequeña sobre su esquina inferior izquierda.
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): 1b
+En computadora se utilizan dos columnas.
+En celular, el contenido se presenta verticalmente.
 
-#### Sección: Lo que hacemos
+#### Lo que hacemos
 
-- **id:** lo-que-hacemos
-- **Título:** Lo que hacemos
-- **Texto:** ninguno
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"):
-  - Creación de marca: Te ayudamos a crear tu marca propia: nombre, identidad y todo lo que la hace única.
-  - Campañas: Campañas de marketing con una idea clara, pensadas para que tu marca se note.
-  - Contenido en redes: Publicaciones y contenido para redes con la voz y la luz de tu marca.
-  - Fotografía: Fotografía de producto, de marca y de eventos para contar tu historia.
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): ninguna
-- **Botones** (texto → destino, o "ninguno"): ninguno
-- **Disposición** (celular / computadora): celular: título y las 4 tarjetas apiladas en una columna; computadora: título y las 4 tarjetas en una sola fila de 4 columnas. Las tarjetas son de color superficie, con borde.
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): ninguna
+Cuatro tarjetas correspondientes a las áreas creativas:
 
-#### Sección: Souvenirs
+- Creación de marca: Te ayudamos a crear tu marca propia:
+  nombre, identidad y todo lo que la hace única.
+- Campañas: Campañas de marketing con una idea clara,
+  pensadas para que tu marca se note.
+- Contenido en redes: Publicaciones y contenido para
+  redes con la voz y la luz de tu marca.
+- Fotografía: Fotografía de producto, de marca y de
+  eventos para contar tu historia.
 
-- **id:** souvenirs
-- **Título:** Souvenirs con identidad
-- **Texto:** Premios para concursos creados por nosotros, y piezas que también puedes comprar.
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"):
-  - Etiqueta sobre la imagen: Souvenirs Sunixia
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): `pack/imagenes/souvenirs-inicio.jpg` — Varios souvenirs juntos, en los colores de la marca
-- **Botones** (texto → destino, o "ninguno"): Ver souvenirs → Souvenirs (`/souvenirs`)
-- **Disposición** (celular / computadora): celular: imagen, título, texto y botón apilados; computadora: bloque de ancho completo de color superficie, con la imagen a la izquierda y el título, texto y botón a la derecha. La imagen lleva la etiqueta blanca pequeña sobre su esquina inferior izquierda.
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): 1b
+#### Souvenirs
 
-#### Sección: Llamado a contactar
+- Título: Souvenirs con identidad.
+- Texto: Premios para concursos creados por nosotros,
+  y piezas que también puedes comprar.
+- Imagen: pack/imagenes/souvenirs-inicio.jpg
+- Botón: Ver souvenirs.
+- Destino: /souvenirs
 
-- **id:** llamado-a-contactar
-- **Título:** ¿Listo para que tu idea renazca?
-- **Texto:** Cuéntanos tu proyecto y armamos la propuesta.
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"): ninguno
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): ninguna
-- **Botones** (texto → destino, o "ninguno"): Cotiza tu idea → Contacto (`/contacto`)
-- **Disposición** (celular / computadora): celular y computadora: bloque de ancho completo de color naranja, justo antes del pie de página, con título, texto y botón oscuro apilados y centrados.
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): 2a
+#### Llamado a contactar
 
-### Página: Nosotros (`/nosotros`)
+- Título: ¿Listo para que tu idea renazca?
+- Texto: Cuéntanos tu proyecto y armamos la propuesta.
+- Botón: Cotiza tu idea.
+- Destino: WhatsApp con mensaje predefinido.
 
-#### Sección: Historia
+### Página: Nosotros
 
-- **id:** historia
-- **Título:** Sunixia es evolución
-- **Texto:** Es cada proyecto que dejamos atrás para dar vida a uno mejor, y cada renacer que nos mueve a crear.
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"):
-  - Etiqueta: Nosotros
-  - Etiqueta sobre la imagen: Foto: el equipo de Sunixia
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): `pack/imagenes/nosotros-equipo.jpg` — El equipo celebrando un proyecto terminado
-- **Botones** (texto → destino, o "ninguno"): ninguno
-- **Disposición** (celular / computadora): celular: etiqueta, título, texto e imagen apilados; computadora: dos columnas, texto a la izquierda (centrado en vertical respecto a la imagen) e imagen a la derecha. La imagen lleva la etiqueta blanca pequeña sobre su esquina inferior izquierda.
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): ninguna
+#### Historia
 
-#### Sección: Misión y visión
+- Etiqueta: Nosotros.
+- Título: Sunixia es evolución.
+- Texto: Es cada proyecto que dejamos atrás para dar
+  vida a uno mejor, y cada renacer que nos mueve a crear.
+- Imagen: pack/imagenes/nosotros-equipo.jpg
+- Etiqueta: Foto: el equipo de Sunixia.
 
-- **id:** mision-y-vision
-- **Título:** ninguno
-- **Texto:** ninguno
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"):
-  - Misión: Impulsar la creatividad a través de la reinvención constante, usando el diseño y la expresión visual para transformar experiencias en proyectos con identidad y propósito.
-  - Visión: Ser una agencia reconocida por su autenticidad y su evolución constante, que inspire a otros a descubrir su propia voz creativa.
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): ninguna
-- **Botones** (texto → destino, o "ninguno"): ninguno
-- **Disposición** (celular / computadora): celular: dos tarjetas apiladas, Misión y luego Visión; computadora: franja azul de ancho completo con dos tarjetas de color superficie lado a lado, Misión a la izquierda y Visión a la derecha.
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): ninguna
+#### Misión
 
-#### Sección: Valores
+Impulsar la creatividad a través de la reinvención
+constante, usando el diseño y la expresión visual
+para transformar experiencias en proyectos con
+identidad y propósito.
 
-- **id:** valores
-- **Título:** Nuestros valores
-- **Texto:** ninguno
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"):
-  - Renacimiento: Reinventarnos siempre: cada idea y cada proceso nos permite empezar de nuevo con más fuerza y claridad. (ícono: `pack/imagenes/icono-renacimiento.svg`)
-  - Luz interior: La energía creativa que ilumina cada proyecto, guía las decisiones y mantiene vivo el propósito. (ícono: `pack/imagenes/icono-luz-interior.svg`)
-  - Evolución: Una creatividad que nunca se queda quieta: experimenta, cambia y crece. (ícono: `pack/imagenes/icono-evolucion.svg`)
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): `pack/imagenes/icono-renacimiento.svg`, `pack/imagenes/icono-luz-interior.svg`, `pack/imagenes/icono-evolucion.svg` — texto alternativo vacío (decorativos); cada ícono va dentro de un círculo naranja
-- **Botones** (texto → destino, o "ninguno"): ninguno
-- **Disposición** (celular / computadora): celular: título y 3 tarjetas apiladas, cada una con ícono, título y texto; computadora: título y 3 tarjetas en una fila de 3 columnas.
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): 2b
+#### Visión
 
-#### Sección: Llamado a contactar
+Ser una agencia reconocida por su autenticidad y
+su evolución constante, que inspire a otros a
+descubrir su propia voz creativa.
 
-- **id:** llamado-a-contactar
-- **Título:** Creemos algo juntos
-- **Texto:** Cuéntanos tu proyecto.
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"): ninguno
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): ninguna
-- **Botones** (texto → destino, o "ninguno"): Cotiza tu idea → Contacto (`/contacto`)
-- **Disposición** (celular / computadora): celular y computadora: bloque de ancho completo de color naranja con título, texto y botón oscuro apilados y centrados.
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): 2a
+#### Valores
 
-### Página: Servicios (`/servicios`)
+- Renacimiento: Reinventarnos siempre: cada idea
+  y cada proceso nos permite empezar de nuevo
+  con más fuerza y claridad.
 
-#### Sección: Encabezado
+- Luz interior: La energía creativa que ilumina
+  cada proyecto, guía las decisiones y mantiene
+  vivo el propósito.
 
-- **id:** encabezado
-- **Título:** Un equipo, todas las áreas
-- **Texto:** Cada área trabaja con la misma idea: que tu marca tenga luz propia.
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"):
-  - Etiqueta: Servicios
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): ninguna
-- **Botones** (texto → destino, o "ninguno"): ninguno
-- **Disposición** (celular / computadora): celular y computadora: etiqueta, título y texto apilados, alineados a la izquierda, sobre las tarjetas de las áreas.
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): ninguna
+- Evolución: Una creatividad que nunca se queda
+  quieta: experimenta, cambia y crece.
 
-#### Sección: Creación de marca
+Se conservan los iconos originales y sus animaciones.
 
-- **id:** creacion-de-marca
-- **Título:** Creación de marca
-- **Texto:** Te ayudamos a crear tu marca propia: nombre, identidad y todo lo que la hace única.
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"):
-  - Etiqueta sobre la imagen: Creación de marca
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): `pack/imagenes/servicio-marca.jpg` — Bocetos de logos y una paleta de colores sobre una mesa
-- **Botones** (texto → destino, o "ninguno"): ninguno
-- **Disposición** (celular / computadora): celular: tarjeta de color superficie con la imagen dentro, con margen, arriba (la etiqueta blanca pequeña sobre su esquina inferior izquierda), y título y texto debajo; las 4 áreas apiladas en una columna; computadora: la misma tarjeta, dentro de una cuadrícula de 2 columnas por 2 filas con las otras 3 áreas (arriba a la izquierda).
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): ninguna
+#### Contadores
 
-#### Sección: Campañas
+Bloque azul con cifras animadas en color durazno.
 
-- **id:** campanas
-- **Título:** Campañas
-- **Texto:** Campañas de marketing con una idea clara, pensadas para que tu marca se note.
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"):
-  - Etiqueta sobre la imagen: Campañas
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): `pack/imagenes/servicio-campanas.jpg` — Pieza publicitaria
-- **Botones** (texto → destino, o "ninguno"): ninguno
-- **Disposición** (celular / computadora): celular: tarjeta de color superficie con la imagen dentro, con margen, arriba (la etiqueta blanca pequeña sobre su esquina inferior izquierda), y título y texto debajo, apilada bajo la tarjeta anterior; computadora: la misma tarjeta, en la cuadrícula de 2 columnas por 2 filas (arriba a la derecha).
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): ninguna
+- 4 áreas creativas.
+- 3 valores esenciales.
+- 100% actitud creativa.
 
-#### Sección: Contenido en redes
+#### Llamado a contactar
 
-- **id:** contenido-en-redes
-- **Título:** Contenido en redes
-- **Texto:** Publicaciones y contenido para redes con la voz y la luz de tu marca.
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"):
-  - Etiqueta sobre la imagen: Contenido en redes
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): `pack/imagenes/servicio-redes.jpg` — Publicaciones de redes sociales en un celular
-- **Botones** (texto → destino, o "ninguno"): ninguno
-- **Disposición** (celular / computadora): celular: tarjeta de color superficie con la imagen dentro, con margen, arriba (la etiqueta blanca pequeña sobre su esquina inferior izquierda), y título y texto debajo, apilada bajo la tarjeta anterior; computadora: la misma tarjeta, en la cuadrícula de 2 columnas por 2 filas (abajo a la izquierda).
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): ninguna
+- Título: Creemos algo juntos.
+- Texto: Cuéntanos tu proyecto.
+- Botón: Cotiza tu idea.
+- Destino: WhatsApp.
 
-#### Sección: Fotografía
+### Página: Servicios
 
-- **id:** fotografia
-- **Título:** Fotografía
-- **Texto:** Fotografía de producto, de marca y de eventos para contar tu historia.
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"):
-  - Etiqueta sobre la imagen: Fotografía
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): `pack/imagenes/servicio-fotografia.jpg` — Fotografía: una sesión de producto con una cámara
-- **Botones** (texto → destino, o "ninguno"): ninguno
-- **Disposición** (celular / computadora): celular: tarjeta de color superficie con la imagen dentro, con margen, arriba (la etiqueta blanca pequeña sobre su esquina inferior izquierda), y título y texto debajo, apilada bajo la tarjeta anterior; computadora: la misma tarjeta, en la cuadrícula de 2 columnas por 2 filas (abajo a la derecha).
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): ninguna
+#### Encabezado
 
-#### Sección: Llamado a contactar
+- Etiqueta: Servicios.
+- Título: Un equipo, todas las áreas.
+- Texto: Cada área trabaja con la misma idea:
+  que tu marca tenga luz propia.
 
-- **id:** llamado-a-contactar
-- **Título:** Hablemos de tu proyecto
-- **Texto:** ninguno
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"): ninguno
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): ninguna
-- **Botones** (texto → destino, o "ninguno"): Cotiza tu idea → Contacto (`/contacto`)
-- **Disposición** (celular / computadora): celular y computadora: bloque de ancho completo de color naranja con título y botón oscuro apilados y centrados.
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): 2a
+#### Creación de marca
 
-### Página: Souvenirs (`/souvenirs`)
+Te ayudamos a crear tu marca propia: nombre,
+identidad y todo lo que la hace única.
 
-#### Sección: Encabezado
+Imagen: pack/imagenes/servicio-marca.jpg
 
-- **id:** encabezado
-- **Título:** Piezas con identidad propia
-- **Texto:** Creamos souvenirs para premiar en concursos, y también puedes comprarlos.
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"):
-  - Etiqueta: Souvenirs
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): ninguna
-- **Botones** (texto → destino, o "ninguno"): ninguno
-- **Disposición** (celular / computadora): celular y computadora: etiqueta, título y texto apilados, alineados a la izquierda.
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): ninguna
+#### Campañas
 
-#### Sección: Para concursos / A la venta
+Campañas de marketing con una idea clara,
+pensadas para que tu marca se note.
 
-- **id:** para-concursos-a-la-venta
-- **Título:** ninguno
-- **Texto:** ninguno
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"):
-  - Para concursos: Premios diseñados por Sunixia para tu concurso o evento.
-  - A la venta: Souvenirs disponibles para comprar, con diseño propio.
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): ninguna
-- **Botones** (texto → destino, o "ninguno"): ninguno
-- **Disposición** (celular / computadora): celular: dos tarjetas de color superficie apiladas, Para concursos y luego A la venta; computadora: las dos tarjetas lado a lado, Para concursos a la izquierda y A la venta a la derecha.
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): ninguna
+Imagen: pack/imagenes/servicio-campanas.jpg
 
-#### Sección: Catálogo
+#### Contenido en redes
 
-- **id:** catalogo
-- **Título:** Catálogo
-- **Texto:** ninguno
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"):
-  - Gorra: $15
-  - Termo: $20
-  - Camiseta: $18
-  - Portacelular: $8
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"):
-  - `pack/imagenes/souvenir-gorra.jpg` — Gorra
-  - `pack/imagenes/souvenir-termo.jpg` — Termo
-  - `pack/imagenes/souvenir-camiseta.jpg` — Camiseta
-  - `pack/imagenes/souvenir-portacelular.jpg` — Portacelular
-- **Botones** (texto → destino, o "ninguno"): Comprar → agrega el souvenir al carrito y lo abre (uno en cada souvenir); en el carrito, “Ir a pagar” → Pago (`/pago`)
-- **Disposición** (celular / computadora): celular: título y 4 tarjetas apiladas en una columna; cada tarjeta tiene la imagen, el nombre, el precio y el botón Comprar centrados; computadora: título y las 4 tarjetas en una sola fila de 4 columnas, cada una de un color distinto (azul, naranja, color superficie y oscuro, en ese orden: Gorra, Termo, Camiseta, Portacelular), con el botón Comprar en blanco.
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): 1a, 1b, 2a
+Publicaciones y contenido para redes con la
+voz y la luz de tu marca.
 
-### Página: Contacto (`/contacto`)
+Imagen: pack/imagenes/servicio-redes.jpg
 
-#### Sección: Encabezado
+#### Fotografía
 
-- **id:** encabezado
-- **Título:** Cuéntanos tu idea
-- **Texto:** Escríbenos o síguenos y te respondemos con una propuesta.
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"):
-  - Etiqueta: Contacto
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): ninguna
-- **Botones** (texto → destino, o "ninguno"): ninguno
-- **Disposición** (celular / computadora): celular: etiqueta, título y texto apilados arriba, y las tarjetas de la sección siguiente debajo; computadora: columna izquierda con etiqueta, título y texto, al lado de las tarjetas de la sección siguiente.
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): ninguna
+Fotografía de producto, de marca y de eventos
+para contar tu historia.
 
-#### Sección: Botones de correo y redes
+Imagen: pack/imagenes/servicio-fotografia.jpg
 
-- **id:** botones-de-correo-y-redes
-- **Título:** ninguno
-- **Texto:** ninguno
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"):
-  - Correo: hola@sunixia.com
-  - Instagram: @sunixia
-  - TikTok: @sunixia
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): ninguna
-- **Botones** (texto → destino, o "ninguno"):
-  - Escribir → hola@sunixia.com (enlace de correo)
-  - Seguir → `#` (Instagram @sunixia; marca ficticia, sin enlace real)
-  - Seguir → `#` (TikTok @sunixia; marca ficticia, sin enlace real)
-- **Disposición** (celular / computadora): celular: tres tarjetas de color superficie apiladas (Correo, Instagram, TikTok); en Correo el botón va debajo del dato, en Instagram y TikTok el botón queda a la derecha; computadora: tres tarjetas apiladas en la columna derecha, cada una con el nombre y el dato a la izquierda y el botón azul a la derecha.
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): ninguna
+#### Preguntas frecuentes
 
-### Página: Pago (`/pago`)
+Sección interactiva de preguntas y respuestas
+desplegables, ubicada después de los servicios.
 
-El carrito es un panel lateral que está en todas las páginas: se abre con el botón “Carrito” del encabezado (muestra cuántos productos hay) o al pulsar “Comprar” en un souvenir. Permite cambiar cantidades, quitar productos, ver el total y llegar a esta página con “Ir a pagar”. Es una compra simulada (marca ficticia): no se cobra nada y no se guarda ningún dato.
+#### Llamado a contactar
 
-#### Sección: Finalizar compra
+- Título: Hablemos de tu proyecto.
+- Botón: Cotiza tu idea.
+- Destino: WhatsApp.
 
-- **id:** finalizar-compra
-- **Título:** Finalizar compra
-- **Texto:** ninguno
-- **Elementos** (lista: título + descripción de cada uno, o "ninguno"):
-  - Etiqueta: Pago
-  - Tu pedido: lista de productos con cantidad y subtotal, y el total
-  - Tus datos: formulario con Nombre completo, Correo y Dirección de entrega (todos obligatorios)
-  - Aviso: Compra simulada: Sunixia es una marca ficticia. No se cobra nada ni se guarda ningún dato.
-  - Si el carrito está vacío: No hay productos en tu carrito.
-- **Imágenes** (archivo en `pack/imagenes/` + texto alternativo, o "ninguna"): ninguna
-- **Botones** (texto → destino, o "ninguno"):
-  - Confirmar compra → muestra el mensaje de agradecimiento y vacía el carrito
-  - Ver souvenirs → Souvenirs (`/souvenirs`), solo si el carrito está vacío
-  - Volver al inicio → Inicio (`/`), después de confirmar
-- **Disposición** (celular / computadora): celular: etiqueta, título, pedido y formulario apilados; computadora: pedido a la izquierda y formulario a la derecha.
-- **Referencia aplicada** (1a, 1b, 2a, 2b o "ninguna"): 2a
+### Página: Souvenirs
+
+#### Encabezado interactivo
+
+- Título: SOUVENIRS.
+- Imagen: pack/imagenes/souvenirs-inicio.jpg
+- Fondo: #FFE6D2
+- Título: #F06A17
+
+Se implementa el truco principal mediante una
+animación vinculada al desplazamiento de la página.
+
+#### Para concursos
+
+Premios diseñados por Sunixia para tu concurso
+o evento.
+
+#### A la venta
+
+Souvenirs disponibles para comprar, con diseño propio.
+
+#### Catálogo
+
+| Producto | Precio | Imagen |
+| --- | --- | --- |
+| Gorra | $15 | pack/imagenes/souvenir-gorra.jpg |
+| Termo | $20 | pack/imagenes/souvenir-termo.jpg |
+| Camiseta | $18 | pack/imagenes/souvenir-camiseta.jpg |
+| Portacelular | $8 | pack/imagenes/souvenir-portacelular.jpg |
+
+Cada producto dispone de:
+
+- Imagen.
+- Nombre.
+- Precio.
+- Botón Comprar.
+
+El catálogo se presenta mediante una galería
+horizontal arrastrable.
+
+El botón Comprar agrega el producto al carrito
+y permite continuar con el proceso de compra.
+
+### Página: Contacto
+
+#### Encabezado
+
+- Etiqueta: Contacto.
+- Título: Cuéntanos tu idea.
+- Texto: Toda gran marca comienza con una idea.
+  Hagamos que la tuya brille.
+
+#### Formulario
+
+- Título: Hablemos de tu proyecto.
+- Texto: Cuéntanos un poco sobre lo que tienes en mente.
+
+Campos:
+
+| Campo | Obligatorio |
+| --- | --- |
+| Nombre completo | Sí |
+| Correo electrónico | Sí |
+| Servicio de interés | No |
+| Cuéntanos tu idea | Sí |
+
+Opciones de servicio:
+
+- Creación de marca.
+- Campañas.
+- Contenido en redes.
+- Fotografía.
+- Souvenirs.
+
+Botón: Preparar mi mensaje.
+
+El formulario valida los campos obligatorios y
+prepara un correo electrónico con los datos
+introducidos por el usuario.
+
+Se utiliza un enlace mailto. El mensaje no se
+envía automáticamente desde el sitio.
+
+#### WhatsApp
+
+- Título: ¿Conversamos?
+- Texto: Las grandes ideas también empiezan con un hola.
+- Botón: Iniciar conversación.
+
+El botón dirige a una conversación de WhatsApp
+con un mensaje predefinido.
+
+#### Redes sociales
+
+- Título: Nuestro universo digital.
+- Texto: Descubre lo que creamos, imaginamos
+  y hacemos brillar.
+
+Se incluyen tres tarjetas con enlaces funcionales:
+
+- Instagram.
+- TikTok.
+- Facebook.
+
+Se incorpora un símbolo solar decorativo y el
+eslogan de Sunixia.
+
+En computadora, el formulario se ubica a la
+izquierda y los canales de contacto a la derecha.
+
+En celular, los elementos se presentan verticalmente.
+
+### Página: Pago
+
+#### Carrito de compras
+
+El carrito permite:
+
+- Agregar productos.
+- Aumentar y disminuir cantidades.
+- Eliminar productos.
+- Consultar subtotales y total.
+- Conservar los productos al recargar la página.
+- Continuar al proceso de compra.
+
+#### Finalizar compra
+
+- Etiqueta: Pago.
+- Título: Finalizar compra.
+
+Se presenta el resumen del pedido y un formulario
+con los siguientes campos obligatorios:
+
+- Nombre completo.
+- Correo electrónico.
+- Dirección de entrega.
+
+La compra es simulada. No se realizan cobros
+ni se envían productos.
+
+#### Confirmación personalizada
+
+Después de confirmar la compra se muestra:
+
+PEDIDO CONFIRMADO
+
+¡Gracias por tu pedido, [nombre]!
+
+Tus souvenirs ya están renaciendo en nuestro
+taller creativo y muy pronto van a brillar contigo.
+
+Se incorpora un icono de confirmación, un símbolo
+solar decorativo y el eslogan de la marca.
+
+Botones:
+
+- Volver al inicio: /
+- Explorar souvenirs: /souvenirs
+
+Al confirmar:
+
+- Se muestra el nombre del usuario.
+- Se vacía el carrito.
+- Se reproduce el sonido de confirmación,
+  si el usuario tiene activado el audio.
+
+Aviso:
+
+Compra simulada. No se ha realizado ningún
+cobro ni se enviará ningún producto.
+
+#### Carrito vacío
+
+Mensaje: No hay productos en tu carrito.
+
+Botón: Ver souvenirs.
+
+Destino: /souvenirs
+
+### Página: Error 404
+
+Página independiente para direcciones inexistentes.
+
+No contiene encabezado, menú, footer, carrito
+ni control de sonido.
+
+Elementos:
+
+- Número 404 en naranja.
+- Símbolo solar azul animado en lugar del cero.
+- Etiqueta: Error 404 · Página no encontrada.
+- Título: ¡Ups! Perdimos el rumbo creativo.
+
+Texto:
+
+La página que buscas no está disponible.
+Es posible que la dirección sea incorrecta,
+que el enlace haya cambiado o que la página
+ya no exista.
+
+Llamado:
+
+¿Buscabas Sunixia?
+
+Estás a un clic de volver a nuestro universo creativo.
+
+Botón único: Haz clic aquí.
+
+Destino: /
+
+Eslogan: Ideas que brillan, marcas que renacen.
+
+El contenido se presenta centrado sobre un fondo
+color durazno y se adapta a diferentes pantallas.
 
 ## 10. Contacto y pie de página
 
-| Campo                   | Decisión                                                                                                      |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Correo                  | hola@sunixia.com                                                                                              |
-| Redes (nombre → enlace) | Instagram → `#`; TikTok → `#`; Facebook → `#` (marca ficticia, sin enlace real; usuario @sunixia en las tres) |
-| Texto del pie           | Ideas que brillan, marcas que renacen. · Derechos: © Sunixia (el pie va en todas las páginas)                 |
+| Canal | Información |
+| --- | --- |
+| Correo visible | hola@sunixia.com |
+| Correo de destino para pruebas | solangecollaguazo76@gmail.com |
+| WhatsApp | https://wa.me/593964212407 |
+| Instagram | https://www.instagram.com/sol_melu_cm/ |
+| TikTok | https://www.tiktok.com/@sol_cm3 |
+| Facebook | https://www.facebook.com/solange.collaguazomorales |
+
+Mensaje de WhatsApp:
+
+Hola Sunixia, quiero cotizar una idea para mi marca.
+
+Asunto del correo:
+
+Quiero cotizar mi idea
+
+Los botones Cotiza tu idea de Inicio, Nosotros
+y Servicios dirigen directamente a WhatsApp.
+
+Los enlaces de redes sociales corresponden a
+cuentas reales utilizadas para demostrar la
+funcionalidad de la marca ficticia.
+
+### Footer
+
+Incluye:
+
+- Nombre de la marca.
+- Eslogan.
+- Correo electrónico.
+- WhatsApp.
+- Instagram.
+- TikTok.
+- Facebook.
+- Derechos: © Sunixia.
+
+El footer conserva el fondo oscuro y los
+elementos gráficos de la identidad original.
+
+No aparece en la página 404.
+
+## 11. Identidad sonora
+
+Se incorpora una identidad sonora mediante
+Web Audio API, sin necesidad de archivos de audio.
+
+El sonido se encuentra desactivado inicialmente.
+
+El usuario puede activarlo o desactivarlo mediante
+el icono ubicado en el encabezado.
+
+La preferencia se conserva en el navegador.
+
+| Acción | Frecuencias | Duración por nota |
+| --- | --- | --- |
+| Activación del sonido | 523 y 659 Hz | 0.12 s |
+| Navegación entre páginas | 440 Hz | 0.10 s |
+| Agregar producto o aumentar cantidad | 660 y 880 Hz | 0.15 s |
+| Confirmación de compra | 523, 659, 784 y 1047 Hz | 0.12 s |
+
+Volumen máximo de ganancia: 15%.
+
+Los sonidos son breves y diferenciados según
+la acción realizada.
+
+No se reproduce sonido cuando el usuario
+mantiene desactivada esta opción.
+
+## 12. Identidad digital y metadatos
+
+Se conservan los recursos de identidad digital
+implementados previamente:
+
+- Favicon personalizado.
+- Iconos de aplicación.
+- Manifest.
+- Imagen Open Graph.
+- Títulos y descripciones de las páginas.
+
+La imagen Open Graph utiliza el archivo og.jpg
+con las dimensiones de 1200 × 630 px.
+
+## 13. Diseño responsive
+
+El sitio se adapta a celulares, tablets y computadoras.
+
+Resoluciones revisadas:
+
+- 360 px.
+- 768 px.
+- 1280 px.
+
+Se consideran los siguientes elementos:
+
+- Encabezado y menú desplegable.
+- Escritura animada.
+- Imágenes y tarjetas.
+- Contadores.
+- Preguntas frecuentes.
+- Truco interactivo.
+- Galería de souvenirs.
+- Formulario de contacto.
+- Carrito y proceso de compra.
+- Página de error 404.
+
+Se conserva la identidad visual en las diferentes
+resoluciones.
+
+## 14. Funcionalidades finales
+
+- Navegación entre páginas.
+- Menú desplegable.
+- Botones con destinos funcionales.
+- Escritura animada.
+- Preguntas frecuentes interactivas.
+- Contadores animados.
+- Truco vinculado al desplazamiento.
+- Galería arrastrable.
+- Contacto directo por WhatsApp.
+- Enlaces funcionales de redes sociales.
+- Formulario de contacto mediante mailto.
+- Carrito con persistencia local.
+- Compra simulada.
+- Confirmación personalizada.
+- Identidad sonora opcional.
+- Página de error 404 independiente.
+
+## 15. Verificación y entrega
+
+La versión final debe comprobarse mediante:
+
+npm run verificar
+
+Se mantiene el historial de cambios en GitHub
+como evidencia del proceso de desarrollo.
+
+Los ajustes realizados durante la E1 se
+documentan en CAMBIOS.md.
+
+El README contiene la descripción del proyecto,
+las instrucciones de instalación y ejecución,
+y las funcionalidades principales.
+
+La entrega final excluye las carpetas generadas
+automáticamente y las dependencias instaladas:
+
+- node_modules
+- dist
+- .astro
+
+Sunixia es un proyecto académico de una marca
+ficticia. Las compras son simuladas y los canales
+reales de contacto se utilizan con fines demostrativos.
