@@ -1,17 +1,25 @@
 ---
 /*
-  Página Nosotros (ruta "/nosotros"). Las secciones van en el orden del brief.
+  Página Nosotros (ruta "/nosotros").
+  Incluye el gadget de contadores animados.
 */
+
 import Layout from "../layouts/Layout.astro";
 import Historia from "../components/nosotros/Historia.astro";
 import MisionYVision from "../components/nosotros/MisionYVision.astro";
 import Valores from "../components/nosotros/Valores.astro";
+import Contadores from "../components/nosotros/Contadores.astro";
 import LlamadoAContactar from "../components/nosotros/LlamadoAContactar.astro";
 ---
 
 <Layout title="Nosotros | Sunixia">
   <Historia />
+
   <MisionYVision />
+
   <Valores />
+
+  <Contadores />
+
   <LlamadoAContactar />
 </Layout>

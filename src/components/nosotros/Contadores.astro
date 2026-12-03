@@ -1,0 +1,284 @@
+---
+/*
+  Gadget 3: contadores animados.
+  Los números aumentan cuando la sección entra
+  en el área visible de la pantalla.
+*/
+
+import Contenedor from "../ui/Contenedor.astro";
+
+const cifras = [
+  {
+    numero: 4,
+    sufijo: "",
+    titulo: "Áreas creativas",
+    descripcion: "Diferentes talentos, una misma visión.",
+  },
+  {
+    numero: 3,
+    sufijo: "",
+    titulo: "Valores esenciales",
+    descripcion: "Los principios que nos dan identidad.",
+  },
+  {
+    numero: 100,
+    sufijo: "%",
+    titulo: "Actitud creativa",
+    descripcion: "Ideas que nacen para ser diferentes.",
+  },
+];
+---
+
+<section id="sunixia-en-cifras" class="seccion-contadores" aria-labelledby="titulo-contadores">
+  <Contenedor>
+    <div class="encabezado-contadores">
+      <p class="etiqueta-contadores">Nuestra esencia en cifras</p>
+
+      <h2 id="titulo-contadores">Creatividad sin límites</h2>
+
+      <p class="descripcion-contadores">Los números también cuentan nuestra historia.</p>
+    </div>
+
+    <div class="cuadricula-contadores">
+      {
+        cifras.map(({ numero, sufijo, titulo, descripcion }) => (
+          <div class="tarjeta-contador">
+            <div class="numero-contador">
+              <span class="sr-only">
+                {numero}
+                {sufijo}
+              </span>
+
+              <span data-contador data-numero={numero} data-sufijo={sufijo} aria-hidden="true">
+                {numero}
+                {sufijo}
+              </span>
+            </div>
+
+            <h3>{titulo}</h3>
+
+            <p>{descripcion}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Contenedor>
+</section>
+
+<style>
+  /* Fondo principal */
+
+  .seccion-contadores {
+    background: #0066ff;
+    color: #ffffff;
+    padding: 90px 0;
+  }
+
+  /* Encabezado de la sección */
+
+  .encabezado-contadores {
+    text-align: center;
+    margin-bottom: 55px;
+  }
+
+  .etiqueta-contadores {
+    font-family: "Fraunces", serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #ffe6d2;
+    margin-bottom: 14px;
+  }
+
+  .encabezado-contadores h2 {
+    font-family: "Fraunces", serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  .descripcion-contadores {
+    font-family: "DM Sans", sans-serif;
+    font-size: 1.1rem;
+    margin-top: 16px;
+    color: #ffffff;
+  }
+
+  /* Distribución de las cifras */
+
+  .cuadricula-contadores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .tarjeta-contador {
+    text-align: center;
+    padding: 20px;
+  }
+
+  .tarjeta-contador:not(:last-child) {
+    border-right: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  /* Números animados */
+
+  .numero-contador {
+    font-family: "Fraunces", serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: #ffe6d2;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 20px;
+  }
+
+  /* Títulos y descripciones */
+
+  .tarjeta-contador h3 {
+    font-family: "Fraunces", serif;
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .tarjeta-contador p {
+    font-family: "DM Sans", sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 260px;
+    margin: 0 auto;
+    color: #ffffff;
+  }
+
+  /* Adaptación para tablets */
+
+  @media (max-width: 900px) {
+    .tarjeta-contador {
+      padding: 12px;
+    }
+
+    .numero-contador {
+      font-size: clamp(3rem, 8vw, 5rem);
+    }
+  }
+
+  /* Adaptación para celulares */
+
+  @media (max-width: 640px) {
+    .seccion-contadores {
+      padding: 55px 0;
+    }
+
+    .encabezado-contadores {
+      margin-bottom: 30px;
+    }
+
+    .cuadricula-contadores {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .tarjeta-contador {
+      padding: 30px 15px;
+    }
+
+    .tarjeta-contador:not(:last-child) {
+      border-right: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .numero-contador {
+      font-size: 4.5rem;
+    }
+  }
+</style>
+
+<script>
+  const seccion = document.querySelector<HTMLElement>("#sunixia-en-cifras");
+
+  const contadores = seccion?.querySelectorAll<HTMLElement>("[data-contador]");
+
+  const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Duración de la animación en milisegundos
+
+  const duracion = 2200;
+
+  let animacionIniciada = false;
+
+  function animarContador(elemento: HTMLElement) {
+    const objetivo = Number(elemento.dataset.numero);
+    const sufijo = elemento.dataset.sufijo || "";
+
+    const inicio = performance.now();
+
+    function actualizar(tiempo: number) {
+      if (reducirMovimiento.matches) {
+        elemento.textContent = `${objetivo}${sufijo}`;
+        return;
+      }
+
+      const progreso = Math.min((tiempo - inicio) / duracion, 1);
+
+      // Movimiento suave que desacelera al final
+
+      const suavizado = 1 - Math.pow(1 - progreso, 3);
+
+      const valor = Math.round(objetivo * suavizado);
+
+      elemento.textContent = `${valor}${sufijo}`;
+
+      if (progreso < 1) {
+        requestAnimationFrame(actualizar);
+      } else {
+        elemento.textContent = `${objetivo}${sufijo}`;
+      }
+    }
+
+    requestAnimationFrame(actualizar);
+  }
+
+  // Detectar cuándo aparecen los contadores en pantalla
+
+  if (seccion && contadores && !reducirMovimiento.matches && "IntersectionObserver" in window) {
+    contadores.forEach((contador) => {
+      const sufijo = contador.dataset.sufijo || "";
+      contador.textContent = `0${sufijo}`;
+    });
+
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        entradas.forEach((entrada) => {
+          if (entrada.isIntersecting && !animacionIniciada) {
+            animacionIniciada = true;
+
+            contadores.forEach((contador) => {
+              animarContador(contador);
+            });
+
+            observador.disconnect();
+          }
+        });
+      },
+      {
+        threshold: 0.2,
+      },
+    );
+
+    observador.observe(seccion);
+
+    reducirMovimiento.addEventListener("change", () => {
+      if (reducirMovimiento.matches) {
+        observador.disconnect();
+
+        contadores.forEach((contador) => {
+          contador.textContent = `${contador.dataset.numero}${contador.dataset.sufijo || ""}`;
+        });
+      }
+    });
+  }
+</script>
