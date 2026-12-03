@@ -1,3 +1,35 @@
+## 2026-12-02 · E14 · Formulario de contacto funcional
+
+- Archivos: src/components/contacto/FormularioContacto.astro, pack/brief.md, README.md, CAMBIOS.md y pack/plan.pdf.
+- Qué cambió: integración de Formspree para el envío real de mensajes desde el formulario de contacto.
+- Se reemplazó el sistema anterior basado en mailto.
+- Se incorporó un indicador de procesamiento y prevención de envíos duplicados.
+- Se añadió una confirmación visual personalizada con el nombre del usuario.
+- Los campos se limpian después de un envío exitoso.
+- Si ocurre un error, se conservan los datos.
+- Se incorporó el botón Enviar otro mensaje.
+- Se conservó el enlace alternativo de correo directo.
+- Se utiliza la versión gratuita de Formspree, sin respuestas automáticas por correo.
+- Motivo: mejorar la experiencia del usuario y garantizar el envío funcional de mensajes.
+- Verificación: compilación exitosa de 7 páginas y 15 recursos en 1.36 segundos.
+
+## 2026-12-02 · E13 · Actualización del plan versión 3
+
+- Archivos: pack/plan.pdf, CAMBIOS.md.
+- Qué cambió: se actualizó el plan de mejoras según las funcionalidades y decisiones implementadas durante la E1.
+- Se incorporaron los estados de cumplimiento, el truco interactivo, los cuatro gadgets y la identidad sonora.
+- Se conservó el plan original como anexo.
+- Motivo: documentar la evolución del proyecto y mantener la coherencia entre la planificación y el sitio desarrollado.
+
+## 2026-12-02 · E12 · Actualización del README
+
+- Archivos: README.md.
+- Qué cambió: se reemplazó la descripción de la plantilla original por la presentación completa de Sunixia.
+- Se documentaron la identidad visual, las tecnologías, el mapa del sitio, el truco interactivo, los gadgets y las funcionalidades.
+- Se incorporaron las instrucciones de instalación, ejecución y verificación.
+- Se añadió la estructura del proyecto y el historial de mejoras.
+- Motivo: facilitar la comprensión del proyecto y su ejecución desde GitHub.
+
 ## 2026-12-02 · E11 · Actualización del registro de cambios
 - Archivos: CAMBIOS.md.
 - Qué cambió: se documentaron las modificaciones realizadas durante la E1, respetando la numeración de los commits registrados en GitHub.

@@ -1,11 +1,6 @@
 ---
 import Boton from "../ui/Boton.astro";
-import {
-  CORREO_SUNIXIA,
-  CORREO_DESTINO,
-  ASUNTO_CORREO,
-  ENLACE_CORREO,
-} from "../../scripts/contacto";
+import { CORREO_SUNIXIA, ENLACE_CORREO } from "../../scripts/contacto";
 
 const servicios = [
   "Creación de marca",
@@ -26,10 +21,12 @@ const estiloCampo =
 
   <form
     id="formulario-contacto"
-    data-correo={CORREO_DESTINO}
-    data-asunto={ASUNTO_CORREO}
+    action="https://formspree.io/f/maeorred"
+    method="POST"
     class="mt-6 flex flex-col gap-5"
   >
+    <input type="hidden" name="_subject" value="Nueva solicitud de contacto | Sunixia" />
+
     <div>
       <label for="nombre" class="mb-2 block font-bold"> Nombre completo * </label>
 
@@ -50,7 +47,7 @@ const estiloCampo =
 
       <input
         id="correo"
-        name="correo"
+        name="email"
         type="email"
         placeholder="ejemplo@correo.com"
         autocomplete="email"
@@ -85,22 +82,85 @@ const estiloCampo =
     <p class="text-sm text-texto-suave">* Campos obligatorios.</p>
 
     <div>
-      <Boton type="submit" flecha> Preparar mi mensaje </Boton>
+      <Boton type="submit" flecha>
+        <span id="texto-boton-contacto"> Enviar mensaje </span>
+      </Boton>
     </div>
 
     <p class="text-sm text-texto-suave">
-      Se abrirá tu aplicación de correo con los datos de tu proyecto. Podrás revisar el mensaje
-      antes de enviarlo.
+      Utilizaremos tus datos para responder a tu solicitud de contacto.
     </p>
 
     <p
       id="estado-formulario"
-      class="hidden rounded-xl border border-marca bg-fondo p-4 text-texto"
-      role="status"
-      aria-live="polite"
+      class="hidden rounded-xl border border-borde bg-fondo p-4 text-texto"
+      role="alert"
     >
     </p>
   </form>
+
+  <!-- Confirmación de envío -->
+
+  <div
+    id="confirmacion-contacto"
+    class="mt-6 hidden rounded-marca border-2 border-borde bg-fondo p-6 text-center md:p-8"
+    role="status"
+    aria-live="polite"
+  >
+    <div
+      class="text-white mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-borde"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="34"
+        height="34"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m5 12 4 4L19 6"></path>
+      </svg>
+    </div>
+
+    <p class="text-sm font-bold tracking-widest text-marca">MENSAJE ENVIADO</p>
+
+    <h3 class="mt-3 text-3xl font-bold">¡Tu mensaje se envió correctamente!</h3>
+
+    <p id="agradecimiento-contacto" class="mt-4 text-texto-suave"></p>
+
+    <p class="mt-3 text-texto-suave">Pronto nos pondremos en contacto contigo.</p>
+
+    <svg
+      class="mx-auto mt-6 h-16 w-16 text-borde"
+      viewBox="0 0 100 100"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      aria-hidden="true"
+    >
+      {
+        Array.from({ length: 12 }, (_, i) => (
+          <ellipse cx="50" cy="50" rx="15" ry="44" transform={`rotate(${i * 15} 50 50)`} />
+        ))
+      }
+    </svg>
+
+    <p class="mt-4 font-bold text-borde">Ideas que brillan, marcas que renacen.</p>
+
+    <button
+      id="nuevo-mensaje"
+      type="button"
+      class="mt-6 rounded-xl bg-marca px-5 py-3 font-bold text-marca-contraste transition hover:opacity-85"
+    >
+      Enviar otro mensaje
+    </button>
+  </div>
+
+  <!-- Alternativa de contacto por correo -->
 
   <div class="mt-6 border-t border-borde pt-6 text-center">
     <p class="text-sm text-texto-suave">¿Prefieres escribirnos directamente?</p>
@@ -114,62 +174,155 @@ const estiloCampo =
   </div>
 </section>
 
+<style>
+  .confirmacion-visible {
+    animation: aparecer-confirmacion 0.5s ease-out both;
+  }
+
+  @keyframes aparecer-confirmacion {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .confirmacion-visible {
+      animation: none;
+    }
+  }
+</style>
+
 <script>
   const formulario = document.querySelector<HTMLFormElement>("#formulario-contacto");
 
   const estado = document.querySelector<HTMLParagraphElement>("#estado-formulario");
 
-  formulario?.addEventListener("submit", (evento) => {
+  const confirmacion = document.querySelector<HTMLDivElement>("#confirmacion-contacto");
+
+  const agradecimiento = document.querySelector<HTMLParagraphElement>("#agradecimiento-contacto");
+
+  const textoBoton = document.querySelector<HTMLSpanElement>("#texto-boton-contacto");
+
+  const botonEnviar = formulario?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  const nuevoMensaje = document.querySelector<HTMLButtonElement>("#nuevo-mensaje");
+
+  let enviando = false;
+
+  function mostrarError(mensaje: string) {
+    if (estado) {
+      estado.textContent = mensaje;
+      estado.classList.remove("hidden");
+    }
+  }
+
+  formulario?.addEventListener("submit", async (evento) => {
     evento.preventDefault();
+
+    if (enviando) return;
+
+    estado?.classList.add("hidden");
 
     const datos = new FormData(formulario);
 
     const nombre = String(datos.get("nombre") ?? "").trim();
-    const correo = String(datos.get("correo") ?? "").trim();
-    const servicio = String(datos.get("servicio") ?? "");
+
+    const correo = String(datos.get("email") ?? "").trim();
+
     const mensaje = String(datos.get("mensaje") ?? "").trim();
 
     if (!nombre || !correo || !mensaje) {
-      if (estado) {
-        estado.textContent = "Por favor, completa los campos obligatorios.";
-        estado.classList.remove("hidden");
-      }
+      mostrarError("Por favor, completa los campos obligatorios.");
       return;
     }
 
-    const asunto = formulario.dataset.asunto || "Quiero cotizar mi idea";
+    datos.set("nombre", nombre);
+    datos.set("email", correo);
+    datos.set("mensaje", mensaje);
 
-    const cuerpo = [
-      "Hola, equipo Sunixia:",
-      "",
-      "Me gustaría compartirles mi proyecto.",
-      "",
-      `Nombre: ${nombre}`,
-      `Correo: ${correo}`,
-      `Servicio: ${servicio || "Por definir"}`,
-      "",
-      "Mi idea:",
-      mensaje,
-      "",
-      "¡Gracias!",
-    ].join("\n");
-
-    const destino = formulario.dataset.correo;
-
-    if (!destino) return;
-
-    const enlace =
-      `mailto:${destino}` +
-      `?subject=${encodeURIComponent(asunto)}` +
-      `&body=${encodeURIComponent(cuerpo)}`;
-
-    if (estado) {
-      estado.textContent =
-        `¡Gracias, ${nombre}! Tu mensaje está preparado. ` +
-        "Revisa tu aplicación de correo para enviarlo a Sunixia.";
-      estado.classList.remove("hidden");
+    if (!datos.get("servicio")) {
+      datos.set("servicio", "Por definir");
     }
 
-    window.location.href = enlace;
+    enviando = true;
+
+    formulario.setAttribute("aria-busy", "true");
+
+    if (botonEnviar) {
+      botonEnviar.disabled = true;
+      botonEnviar.classList.add("opacity-60", "cursor-not-allowed");
+    }
+
+    if (textoBoton) {
+      textoBoton.textContent = "Enviando mensaje...";
+    }
+
+    try {
+      const respuesta = await fetch(formulario.action, {
+        method: "POST",
+        body: datos,
+        headers: {
+          Accept: "application/json",
+        },
+      });
+
+      if (!respuesta.ok) {
+        throw new Error("No se pudo enviar el mensaje");
+      }
+
+      // Limpiar únicamente después de un envío exitoso.
+
+      formulario.reset();
+
+      const primerNombre = nombre.split(/\s+/)[0];
+
+      if (agradecimiento) {
+        agradecimiento.textContent =
+          `¡Gracias, ${primerNombre}! ` +
+          "Las grandes ideas comienzan con un hola. " +
+          "Gracias por compartir la tuya con nosotros.";
+      }
+
+      formulario.classList.add("hidden");
+
+      confirmacion?.classList.remove("hidden");
+      confirmacion?.classList.add("confirmacion-visible");
+    } catch {
+      mostrarError(
+        "No pudimos confirmar el envío de tu mensaje. " +
+          "Inténtalo nuevamente. Tus datos no se han borrado.",
+      );
+    } finally {
+      enviando = false;
+
+      formulario.removeAttribute("aria-busy");
+
+      if (botonEnviar) {
+        botonEnviar.disabled = false;
+        botonEnviar.classList.remove("opacity-60", "cursor-not-allowed");
+      }
+
+      if (textoBoton) {
+        textoBoton.textContent = "Enviar mensaje";
+      }
+    }
+  });
+
+  nuevoMensaje?.addEventListener("click", () => {
+    confirmacion?.classList.add("hidden");
+
+    confirmacion?.classList.remove("confirmacion-visible");
+
+    formulario?.classList.remove("hidden");
+
+    estado?.classList.add("hidden");
+
+    formulario?.querySelector<HTMLInputElement>("#nombre")?.focus();
   });
 </script>

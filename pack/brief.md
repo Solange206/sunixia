@@ -407,14 +407,41 @@ Opciones de servicio:
 - Fotografía.
 - Souvenirs.
 
-Botón: Preparar mi mensaje.
+Botón: Enviar mensaje.
 
-El formulario valida los campos obligatorios y
-prepara un correo electrónico con los datos
-introducidos por el usuario.
+El formulario realiza el envío real de mensajes
+mediante Formspree, sin abrir aplicaciones externas
+de correo electrónico.
 
-Se utiliza un enlace mailto. El mensaje no se
-envía automáticamente desde el sitio.
+Funcionalidades:
+
+- Validación de campos obligatorios.
+- Indicador de procesamiento durante el envío.
+- Prevención de envíos duplicados.
+- Confirmación visual personalizada.
+- Limpieza automática de campos tras un envío exitoso.
+- Conservación de los datos si ocurre un error.
+- Botón para enviar otro mensaje.
+
+Mensaje de confirmación:
+
+MENSAJE ENVIADO
+
+¡Tu mensaje se envió correctamente!
+
+¡Gracias, [nombre]! Las grandes ideas comienzan
+con un hola. Gracias por compartir la tuya
+con nosotros.
+
+Pronto nos pondremos en contacto contigo.
+
+Se incorpora un icono de confirmación, un símbolo
+solar decorativo y el eslogan de Sunixia.
+
+Se conserva el enlace de correo electrónico como
+alternativa de contacto directo.
+
+No se incluyen respuestas automáticas por correo.
 
 #### WhatsApp
 
@@ -671,7 +698,9 @@ resoluciones.
 - Galería arrastrable.
 - Contacto directo por WhatsApp.
 - Enlaces funcionales de redes sociales.
-- Formulario de contacto mediante mailto.
+- Formulario de contacto funcional mediante Formspree.
+- Confirmación personalizada de envío y limpieza automática de campos.
+- Enlace alternativo de contacto por correo electrónico.
 - Carrito con persistencia local.
 - Compra simulada.
 - Confirmación personalizada.

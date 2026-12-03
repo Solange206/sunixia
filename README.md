@@ -43,6 +43,7 @@ propios, destinados a concursos, eventos y venta simulada.
 | Web Audio API | Generación de efectos sonoros. |
 | LocalStorage | Persistencia del carrito y preferencias de sonido. |
 | Git y GitHub | Control de versiones y registro del desarrollo. |
+| Formspree | Envío real de mensajes desde el formulario de contacto. |
 
 ## 3. Identidad visual
 
@@ -181,15 +182,27 @@ Se mantiene la funcionalidad de compra de cada producto.
 - Acceso directo a WhatsApp.
 - Mensaje de cotización predefinido.
 - Enlaces funcionales de Instagram, TikTok y Facebook.
-- Formulario de contacto con validación de campos.
-- Preparación de mensajes mediante correo electrónico.
+- Formulario de contacto funcional mediante Formspree.
+- Validación de campos obligatorios.
+- Indicador de procesamiento durante el envío.
+- Prevención de envíos duplicados.
+- Confirmación visual personalizada.
+- Limpieza automática de campos tras un envío exitoso.
+- Conservación de los datos si ocurre un error.
+- Opción de enviar otro mensaje.
+- Enlace alternativo de correo electrónico.
 - Canales de comunicación disponibles en el footer.
 
-El formulario utiliza mailto para preparar un mensaje
-con los datos introducidos por el usuario.
+El formulario permite enviar solicitudes directamente
+desde el sitio web mediante Formspree, sin abrir
+aplicaciones externas de correo electrónico.
 
-El envío se realiza desde la aplicación de correo
-del usuario y no directamente desde el sitio web.
+Después de un envío exitoso, se muestra una
+confirmación personalizada con el nombre del usuario
+y la identidad visual de Sunixia.
+
+Se utiliza el servicio gratuito de Formspree.
+No se incluyen respuestas automáticas por correo.
 
 ### Carrito de compras
 
@@ -413,7 +426,7 @@ sunixia/
 
 | Documento | Ubicación | Propósito |
 | --- | --- | --- |
-| Plan original | `pack/plan.pdf` | Propuesta inicial del sitio. |
+| Plan actualizado | `pack/plan.pdf` | Plan de mejoras, resultados de implementación y propuesta original como anexo. |
 | Brief | `pack/brief.md` | Decisiones de diseño, contenido y funcionalidades. |
 | Prompts | `pack/prompts.md` | Instrucciones utilizadas durante el desarrollo. |
 | Registro de cambios | `CAMBIOS.md` | Historial de modificaciones y mejoras. |
@@ -446,6 +459,8 @@ Durante esta etapa se realizaron las siguientes mejoras:
 | E10 | Actualización del brief versión 3. |
 | E11 | Actualización del registro de cambios. |
 | E12 | Actualización del README. |
+| E13 | Actualización del plan de mejoras versión 3. |
+| E14 | Integración de Formspree, envío real de mensajes y confirmación personalizada del formulario. |
 
 La numeración corresponde al historial de commits
 utilizado durante el desarrollo.
