@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sunixia.solangecollaguazo76.workers.dev/sitemap-index.xml

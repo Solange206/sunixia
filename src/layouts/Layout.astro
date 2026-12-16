@@ -43,6 +43,7 @@ const imagenOG = new URL("/og.jpg", Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
 
     <title>{title}</title>
+    <link rel="canonical" href={urlPagina} />
 
     <!-- Activa el estado inicial de las animaciones antes de pintar la página -->
     <script is:inline>
